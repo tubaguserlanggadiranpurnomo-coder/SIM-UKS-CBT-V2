@@ -234,6 +234,51 @@
         }).then(r => { if (r.isConfirmed) { form.dataset.confirmed = 1; form.submit(); } });
     });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script>
+    (function () {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || typeof anime === 'undefined') return;
+
+        
+        const statCards = document.querySelectorAll('.stat-card-anim');
+        if (statCards.length) {
+            anime({
+                targets: statCards,
+                opacity: [0, 1],
+                translateY: [18, 0],
+                duration: 600,
+                delay: anime.stagger(75),
+                easing: 'easeOutExpo',
+                complete: () => {
+                    statCards.forEach(el => (el.style.transform = ''));
+                },
+            });
+        }
+
+        // 2. Animasi number counter untuk nilai statistik
+        document.querySelectorAll('[data-counter]').forEach((el, idx) => {
+            const target = parseFloat(el.dataset.counter);
+            if (isNaN(target)) return;
+
+            const isDecimal = !Number.isInteger(target);
+            const obj = { val: 0 };
+
+            anime({
+                targets: obj,
+                val: target,
+                duration: 950,
+                delay: 120 + idx * 75,
+                easing: 'easeOutExpo',
+                update: () => {
+                    el.textContent = isDecimal
+                        ? obj.val.toFixed(1)
+                        : Math.round(obj.val).toLocaleString('id-ID');
+                },
+            });
+        });
+    })();
+</script>
 @stack('scripts')
 </body>
 </html>

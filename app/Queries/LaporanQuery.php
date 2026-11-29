@@ -144,17 +144,24 @@ class LaporanQuery
      *       ->get();
      */
     public static function rekapStokObat(string $dari, string $sampai): array
-    {
-        return DB::select("
-            SELECT o.id, o.nama_obat, o.satuan, o.stok, o.kadaluarsa,
-                   COALESCE(SUM(CASE WHEN t.jenis_transaksi = 'masuk'  THEN t.jumlah END), 0) AS total_masuk,
-                   COALESCE(SUM(CASE WHEN t.jenis_transaksi = 'keluar' THEN t.jumlah END), 0) AS total_keluar
-            FROM obat o
-            LEFT JOIN transaksi_obat t ON t.obat_id = o.id AND t.tanggal BETWEEN ? AND ?
-            GROUP BY o.id, o.nama_obat, o.satuan, o.stok, o.kadaluarsa
-            ORDER BY o.nama_obat ASC
-        ", [$dari, $sampai]);
-    }
+{
+    return DB::select("
+        SELECT
+            o.id,
+            o.nama_obat,
+            o.satuan,
+            o.stok,
+            o.kadaluarsa,
+            COALESCE(SUM(CASE WHEN t.jenis_transaksi = 'masuk' THEN t.jumlah END), 0) AS total_masuk,
+            COALESCE(SUM(CASE WHEN t.jenis_transaksi = 'keluar' THEN t.jumlah END), 0) AS total_keluar
+        FROM obat o
+        LEFT JOIN transaksi_obat t
+            ON t.obat_id = o.id
+            AND t.tanggal BETWEEN ? AND ?
+        GROUP BY o.id, o.nama_obat, o.satuan, o.stok, o.kadaluarsa
+        ORDER BY o.nama_obat ASC
+    ", [$dari, $sampai]);
+}
 
     /**
      * Rekap jadwal jaga PMR per hari (JOIN 4 tabel).
