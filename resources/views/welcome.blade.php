@@ -331,7 +331,7 @@
             const glare = document.querySelector(".card-3d-glare");
 
             if (hasFinePointer && wrap3d && stage3d) {
-                const maxTilt = 10;
+                const maxTilt = 14;
 
                 wrap3d.addEventListener("mousemove", (e) => {
                     const rect = wrap3d.getBoundingClientRect();

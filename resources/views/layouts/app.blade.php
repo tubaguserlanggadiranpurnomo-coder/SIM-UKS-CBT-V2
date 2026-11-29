@@ -42,6 +42,7 @@
 @php
     $u = auth()->user();
     $isStaff = $u->isStaff();
+    $isPiketHariIni = $u->isPiketHariIni();
     $nav = $isStaff ? [
         ['title' => null, 'items' => [
             ['Dashboard', 'petugas.dashboard', 'layout-dashboard', 'petugas.dashboard'],
@@ -121,7 +122,7 @@
                         @elseif($u->isAdmin())
                             Administrator
                         @elseif($u->isAnggotaPmr())
-                            {{ session('role_mode') === 'petugas' ? 'Petugas UKS (PMR)' : 'Siswa (Anggota PMR)' }}
+                            {{ ($isPiketHariIni && session('role_mode') === 'petugas') ? 'Petugas UKS (PMR)' : 'Siswa (Anggota PMR)' }}
                         @else
                             Siswa
                         @endif
@@ -141,8 +142,8 @@
                     <p class="hidden text-xs text-slate-500 sm:block">{{ now()->translatedFormat('l, d F Y') }}</p>
                 </div>
                 <div class="ml-auto flex items-center gap-2">
-                    {{-- Tombol Beralih Mode Petugas / Siswa khusus Anggota PMR --}}
-                    @if($u->isAnggotaPmr())
+                    {{-- Tombol Beralih Mode Petugas / Siswa khusus Anggota PMR saat hari piket --}}
+                    @if($u->isAnggotaPmr() && $isPiketHariIni)
                         @if(session('role_mode') === 'petugas')
                             <div class="flex items-center gap-2">
                                 <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 border border-emerald-300">
@@ -182,7 +183,7 @@
                             <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400"></i>
                         </button>
                         <div x-show="open" x-cloak x-transition class="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl">
-                            @if($u->isAnggotaPmr())
+                            @if($u->isAnggotaPmr() && $isPiketHariIni)
                                 <form action="{{ route('switch-mode') }}" method="POST">
                                     @csrf
                                     <input type="hidden" name="mode" value="{{ session('role_mode') === 'petugas' ? 'siswa' : 'petugas' }}">
@@ -240,7 +241,6 @@
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduceMotion || typeof anime === 'undefined') return;
 
-        
         const statCards = document.querySelectorAll('.stat-card-anim');
         if (statCards.length) {
             anime({

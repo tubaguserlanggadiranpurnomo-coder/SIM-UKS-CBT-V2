@@ -22,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
         Carbon::setLocale(config('app.locale'));
         Paginator::defaultView('components.pagination');
 
+        // if (app()->isLocal()) {
+        //     Carbon::setTestNow(Carbon::parse('2026-11-30 08:00:00', 'Asia/Jakarta'));
+        // }
+
         // Badge notifikasi pada sidebar petugas
         View::composer('layouts.app', function ($view) {
             $user = auth()->user();

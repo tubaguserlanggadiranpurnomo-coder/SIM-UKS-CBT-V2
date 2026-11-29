@@ -26,7 +26,16 @@ class CheckRole
         }
 
         // Siswa yang resmi diterima sebagai anggota PMR berhak mengakses route petugas saat piket
+       // Siswa yang resmi diterima sebagai anggota PMR hanya bisa mengakses route petugas pada hari piketnya
         if (in_array('petugas', $roles, true) && $user->isAnggotaPmr()) {
+            if (! $user->isPiketHariIni()) {
+                session(['role_mode' => 'siswa']);
+
+                return redirect()
+                    ->route('siswa.pmr.index')
+                    ->with('error', 'Mode Petugas UKS hanya dapat diakses pada hari jadwal jaga PMR Anda.');
+            }
+
             if (session('role_mode') !== 'petugas') {
                 session(['role_mode' => 'petugas']);
             }

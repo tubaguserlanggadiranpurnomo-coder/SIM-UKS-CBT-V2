@@ -11,30 +11,30 @@
 
 {{-- Status Kunjungan Aktif / Berlangsung --}}
 @if($kunjunganAktif)
-    <div class="mb-6 rounded-2xl border border-emerald-300 bg-emerald-50/80 p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="flex items-start gap-3.5">
-                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/30">
-                    <i data-lucide="heart-pulse" class="h-5 w-5 animate-pulse"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Kunjungan Aktif Anda</span>
-                        <x-badge :color="$kunjunganAktif->status_color">{{ $kunjunganAktif->status }}</x-badge>
-                    </div>
-                    <p class="mt-1 text-sm font-semibold text-emerald-950">
-                        Keluhan: "{{ $kunjunganAktif->keluhan }}"
-                    </p>
-                    <p class="mt-0.5 text-xs text-emerald-700">
-                        Diajukan pada {{ ($kunjunganAktif->date ?? $kunjunganAktif->created_at)->translatedFormat('d M Y, H:i') }} WIB
-                    </p>
-                </div>
+<div class="mb-6 rounded-2xl border border-emerald-300 bg-emerald-50/80 p-5 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/30">
+                <i data-lucide="heart-pulse" class="h-5 w-5 animate-pulse"></i>
             </div>
-            <a href="{{ route('siswa.kunjungan.show', $kunjunganAktif) }}" class="btn btn-primary btn-sm shrink-0">
-                Lihat Detail & Instruksi
-            </a>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Kunjungan Aktif Anda</span>
+                    <x-badge :color="$kunjunganAktif->status_color">{{ $kunjunganAktif->status }}</x-badge>
+                </div>
+                <p class="mt-1 text-sm font-semibold text-emerald-950">
+                    Keluhan: "{{ $kunjunganAktif->keluhan }}"
+                </p>
+                <p class="mt-0.5 text-xs text-emerald-700">
+                    Diajukan pada {{ ($kunjunganAktif->date ?? $kunjunganAktif->created_at)->translatedFormat('d M Y, H:i') }} WIB
+                </p>
+            </div>
         </div>
+        <a href="{{ route('siswa.kunjungan.show', $kunjunganAktif) }}" class="btn btn-primary btn-sm shrink-0">
+            Lihat Detail & Instruksi
+        </a>
     </div>
+</div>
 @endif
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-8">
@@ -54,10 +54,10 @@
                     <label class="label text-xs">Pilihan Gejala Umum</label>
                     <div class="grid grid-cols-2 gap-2 text-xs">
                         @foreach(['Pusing / Migrain', 'Sakit Perut / Maag', 'Demam Tinggi', 'Luka Fisik', 'Mual / Muntah', 'Sesak Nafas'] as $qc)
-                            <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/50 p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition">
-                                <input type="checkbox" name="keluhan_cepat[]" value="{{ $qc }}" class="rounded text-emerald-600 focus:ring-emerald-500">
-                                <span class="truncate text-[11px]">{{ $qc }}</span>
-                            </label>
+                        <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/50 p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition">
+                            <input type="checkbox" name="keluhan_cepat[]" value="{{ $qc }}" class="rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="truncate text-[11px]">{{ $qc }}</span>
+                        </label>
                         @endforeach
                     </div>
                 </div>
@@ -84,36 +84,47 @@
 
             <div class="mt-4">
                 @if($user->siswa?->anggotaPmr)
-                    @php $pmr = $user->siswa->anggotaPmr; @endphp
-                    <div class="rounded-xl bg-emerald-50 p-3 border border-emerald-200 text-xs">
-                        <p class="font-bold text-emerald-800">Anggota PMR Aktif</p>
-                        <p class="mt-1 text-emerald-700">Jabatan: <strong>{{ $pmr->jabatan }}</strong> (Angkatan {{ $pmr->angkatan }})</p>
-                        @if($pmr->jadwalJaga->isNotEmpty())
-                            <p class="mt-2 text-slate-600">Jadwal Jaga: 
-                                {{ $pmr->jadwalJaga->map(fn($j) => "{$j->hari} ({$j->jam_jaga})")->join(', ') }}
-                            </p>
-                        @endif
+                @php $pmr = $user->siswa->anggotaPmr; @endphp
+                <div class="rounded-xl bg-emerald-50 p-3 border border-emerald-200 text-xs">
+                    <p class="font-bold text-emerald-800">Anggota PMR Aktif</p>
+                    <p class="mt-1 text-emerald-700">Jabatan: <strong>{{ $pmr->jabatan }}</strong> (Angkatan {{ $pmr->angkatan }})</p>
+                    @if($pmr->jadwalJaga->isNotEmpty())
+                    <p class="mt-2 text-slate-600">Jadwal Jaga:
+                        {{ $pmr->jadwalJaga->map(fn($j) => "{$j->hari} ({$j->jam_jaga})")->join(', ') }}
+                    </p>
+                    @endif
 
-                        <form action="{{ route('switch-mode') }}" method="POST" class="mt-3 pt-2 border-t border-emerald-200/60">
-                            @csrf
-                            <input type="hidden" name="mode" value="petugas">
-                            <button type="submit" class="btn btn-primary btn-sm w-full text-xs">
-                                <i data-lucide="stethoscope" class="h-3.5 w-3.5"></i> Beralih ke Mode Petugas UKS
+                    <form action="{{ route('switch-mode') }}" method="POST" class="mt-3 pt-2 border-t border-emerald-200/60">
+                        @csrf
+                        <div class="mt-3 pt-2 border-t border-emerald-200/60">
+                            @if($user->isPiketHariIni())
+                            <form action="{{ route('switch-mode') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="mode" value="petugas">
+                                <button type="submit" class="btn btn-primary btn-sm w-full text-xs">
+                                    <i data-lucide="stethoscope" class="h-3.5 w-3.5"></i> Beralih ke Mode Petugas UKS
+                                </button>
+                            </form>
+                            @else
+                            <button type="button" disabled class="btn btn-secondary btn-sm w-full text-xs opacity-60 cursor-not-allowed">
+                                <i data-lucide="lock" class="h-3.5 w-3.5"></i> Bukan Hari Piket Anda
                             </button>
-                        </form>
-                    </div>
+                            @endif
+                        </div>
+                    </form>
+                </div>
                 @elseif($pendaftaranPmr && $pendaftaranPmr->status === 'Menunggu')
-                    <div class="rounded-xl bg-amber-50 p-3 border border-amber-200 text-xs text-amber-800">
-                        <p class="font-bold">Pendaftaran PMR Sedang Diproses</p>
-                        <p class="mt-1">Pendaftaran Anda telah dikirim dan menunggu verifikasi dari pembina PMR.</p>
-                    </div>
+                <div class="rounded-xl bg-amber-50 p-3 border border-amber-200 text-xs text-amber-800">
+                    <p class="font-bold">Pendaftaran PMR Sedang Diproses</p>
+                    <p class="mt-1">Pendaftaran Anda telah dikirim dan menunggu verifikasi dari pembina PMR.</p>
+                </div>
                 @else
-                    <div class="text-center py-2">
-                        <p class="text-xs text-slate-500 mb-3">Tertarik menjadi relawan kesehatan sekolah? Bergabunglah dengan PMR SMK Wikrama!</p>
-                        <a href="{{ route('siswa.pmr.index') }}" class="btn btn-secondary btn-sm w-full text-xs">
-                            <i data-lucide="user-plus" class="h-3.5 w-3.5"></i> Daftar Anggota PMR
-                        </a>
-                    </div>
+                <div class="text-center py-2">
+                    <p class="text-xs text-slate-500 mb-3">Tertarik menjadi relawan kesehatan sekolah? Bergabunglah dengan PMR SMK Wikrama!</p>
+                    <a href="{{ route('siswa.pmr.index') }}" class="btn btn-secondary btn-sm w-full text-xs">
+                        <i data-lucide="user-plus" class="h-3.5 w-3.5"></i> Daftar Anggota PMR
+                    </a>
+                </div>
                 @endif
             </div>
         </div>
@@ -145,40 +156,40 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-xs">
                         @forelse($kunjungan as $k)
-                            <tr class="hover:bg-slate-50/50 transition">
-                                <td class="td whitespace-nowrap">
-                                    <p class="font-bold text-slate-800">{{ ($k->date ?? $k->created_at)->translatedFormat('d M Y') }}</p>
-                                    <p class="text-[11px] text-slate-400">{{ ($k->date ?? $k->created_at)->format('H:i') }} WIB</p>
-                                </td>
-                                <td class="td text-slate-700">
-                                    <p class="line-clamp-2">{{ $k->keluhan }}</p>
-                                </td>
-                                <td class="td text-slate-600">
-                                    @if($k->diagnosa)
-                                        <p class="font-medium text-slate-800">{{ $k->diagnosa }}</p>
-                                    @endif
-                                    @if($k->obat->isNotEmpty())
-                                        <p class="text-[11px] text-slate-500">Obat: {{ $k->obat->pluck('nama_obat')->join(', ') }}</p>
-                                    @elseif(!$k->diagnosa)
-                                        <span class="text-slate-400 italic">Belum diperiksa</span>
-                                    @endif
-                                </td>
-                                <td class="td whitespace-nowrap">
-                                    <x-badge :color="$k->status_color">{{ $k->status }}</x-badge>
-                                </td>
-                                <td class="td text-right whitespace-nowrap">
-                                    <a href="{{ route('siswa.kunjungan.show', $k) }}" class="btn btn-secondary btn-sm p-1.5" title="Detail">
-                                        <i data-lucide="eye" class="h-3.5 w-3.5"></i>
-                                    </a>
-                                </td>
-                            </tr>
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="td whitespace-nowrap">
+                                <p class="font-bold text-slate-800">{{ ($k->date ?? $k->created_at)->translatedFormat('d M Y') }}</p>
+                                <p class="text-[11px] text-slate-400">{{ ($k->date ?? $k->created_at)->format('H:i') }} WIB</p>
+                            </td>
+                            <td class="td text-slate-700">
+                                <p class="line-clamp-2">{{ $k->keluhan }}</p>
+                            </td>
+                            <td class="td text-slate-600">
+                                @if($k->diagnosa)
+                                <p class="font-medium text-slate-800">{{ $k->diagnosa }}</p>
+                                @endif
+                                @if($k->obat->isNotEmpty())
+                                <p class="text-[11px] text-slate-500">Obat: {{ $k->obat->pluck('nama_obat')->join(', ') }}</p>
+                                @elseif(!$k->diagnosa)
+                                <span class="text-slate-400 italic">Belum diperiksa</span>
+                                @endif
+                            </td>
+                            <td class="td whitespace-nowrap">
+                                <x-badge :color="$k->status_color">{{ $k->status }}</x-badge>
+                            </td>
+                            <td class="td text-right whitespace-nowrap">
+                                <a href="{{ route('siswa.kunjungan.show', $k) }}" class="btn btn-secondary btn-sm p-1.5" title="Detail">
+                                    <i data-lucide="eye" class="h-3.5 w-3.5"></i>
+                                </a>
+                            </td>
+                        </tr>
                         @empty
-                            <tr>
-                                <td colspan="5" class="py-10 text-center text-slate-400 text-xs">
-                                    <i data-lucide="clipboard-x" class="mx-auto h-8 w-8 text-slate-300 mb-2"></i>
-                                    Anda belum memiliki riwayat kunjungan ke UKS.
-                                </td>
-                            </tr>
+                        <tr>
+                            <td colspan="5" class="py-10 text-center text-slate-400 text-xs">
+                                <i data-lucide="clipboard-x" class="mx-auto h-8 w-8 text-slate-300 mb-2"></i>
+                                Anda belum memiliki riwayat kunjungan ke UKS.
+                            </td>
+                        </tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -197,38 +208,38 @@
 
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 @forelse($agenda as $ag)
-                    @php $sudahIkut = in_array($ag->id, $agendaSaya); @endphp
-                    <div class="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between text-xs mb-1">
-                                <span class="font-bold text-emerald-700">{{ $ag->tanggal->translatedFormat('d M Y') }}</span>
-                                @if($sudahIkut)
-                                    <span class="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold">Terdaftar</span>
-                                @endif
-                            </div>
-                            <p class="font-bold text-slate-800 text-xs">{{ $ag->nama_agenda }}</p>
-                            <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                                <i data-lucide="map-pin" class="h-3 w-3"></i> {{ $ag->lokasi }}
-                            </p>
-                        </div>
-                        <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
-                            <span class="text-[11px] text-slate-400">{{ $ag->peserta_count }} Peserta</span>
-                            @if(!$sudahIkut)
-                                <form action="{{ route('siswa.agenda.ikut', $ag) }}" method="POST">
-                                    @csrf
-                                    <button class="btn btn-primary btn-sm text-[11px] py-1 px-2.5">Ikut Serta</button>
-                                </form>
-                            @else
-                                <form action="{{ route('siswa.agenda.batal', $ag) }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="btn btn-danger btn-sm text-[11px] py-1 px-2.5">Batal Ikut</button>
-                                </form>
+                @php $sudahIkut = in_array($ag->id, $agendaSaya); @endphp
+                <div class="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-1">
+                            <span class="font-bold text-emerald-700">{{ $ag->tanggal->translatedFormat('d M Y') }}</span>
+                            @if($sudahIkut)
+                            <span class="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold">Terdaftar</span>
                             @endif
                         </div>
+                        <p class="font-bold text-slate-800 text-xs">{{ $ag->nama_agenda }}</p>
+                        <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                            <i data-lucide="map-pin" class="h-3 w-3"></i> {{ $ag->lokasi }}
+                        </p>
                     </div>
+                    <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">{{ $ag->peserta_count }} Peserta</span>
+                        @if(!$sudahIkut)
+                        <form action="{{ route('siswa.agenda.ikut', $ag) }}" method="POST">
+                            @csrf
+                            <button class="btn btn-primary btn-sm text-[11px] py-1 px-2.5">Ikut Serta</button>
+                        </form>
+                        @else
+                        <form action="{{ route('siswa.agenda.batal', $ag) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-danger btn-sm text-[11px] py-1 px-2.5">Batal Ikut</button>
+                        </form>
+                        @endif
+                    </div>
+                </div>
                 @empty
-                    <p class="col-span-2 py-4 text-center text-xs text-slate-400">Belum ada agenda UKS dalam waktu dekat.</p>
+                <p class="col-span-2 py-4 text-center text-xs text-slate-400">Belum ada agenda UKS dalam waktu dekat.</p>
                 @endforelse
             </div>
         </div>

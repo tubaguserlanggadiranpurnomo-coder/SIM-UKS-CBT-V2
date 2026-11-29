@@ -142,27 +142,25 @@ class AuthController extends Controller
      * Beralih mode tampilan antara Siswa dan Petugas UKS bagi anggota PMR.
      */
     public function switchRoleMode(Request $request)
-    {
-        /** @var User $user */
-        $user = $request->user();
+{
+    $user = $request->user();
 
-        if (! $user->isAnggotaPmr()) {
-            return back()->with('error', 'Hanya siswa yang telah diterima sebagai anggota PMR yang dapat beralih ke Mode Petugas UKS.');
-        }
-
-        $target = $request->input('mode');
-        if (! in_array($target, ['petugas', 'siswa'], true)) {
-            $target = session('role_mode') === 'petugas' ? 'siswa' : 'petugas';
-        }
-
-        session(['role_mode' => $target]);
-
-        if ($target === 'petugas') {
-            return redirect()->route('petugas.dashboard')
-                ->with('success', 'Beralih ke Mode Petugas UKS (Piket PMR). Selamat bertugas!');
-        }
-
-        return redirect()->route('siswa.dashboard')
-            ->with('success', 'Kembali ke Mode Siswa.');
+    if (! $user->isAnggotaPmr()) {
+        abort(403, 'Fitur ini khusus untuk anggota PMR.');
     }
+
+    $mode = $request->input('mode') === 'petugas' ? 'petugas' : 'siswa';
+
+    if ($mode === 'petugas' && ! $user->isPiketHariIni()) {
+        session(['role_mode' => 'siswa']);
+
+        return back()->with('error', 'Mode Petugas UKS hanya dapat diaktifkan pada hari jadwal jaga PMR Anda.');
+    }
+
+    session(['role_mode' => $mode]);
+
+    return redirect()
+        ->route($mode === 'petugas' ? 'petugas.dashboard' : 'siswa.dashboard')
+        ->with('success', $mode === 'petugas' ? 'Berhasil beralih ke Mode Petugas UKS.' : 'Kembali ke Mode Siswa.');
+}
 }

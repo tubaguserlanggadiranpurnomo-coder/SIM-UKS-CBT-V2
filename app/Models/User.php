@@ -89,7 +89,7 @@ class User extends Authenticatable
             return true;
         }
 
-        return $this->isAnggotaPmr() && session('role_mode') === 'petugas';
+        return $this->isPiketHariIni() && session('role_mode') === 'petugas';
     }
 
     /**
@@ -122,7 +122,7 @@ class User extends Authenticatable
      */
     public function canActAsPetugas(): bool
     {
-        return $this->isPetugas() || $this->isAdmin() || $this->isAnggotaPmr();
+        return $this->isPetugas() || $this->isAdmin() || $this->isPiketHariIni();
     }
 
     public function dashboardRoute(): string
@@ -131,7 +131,7 @@ class User extends Authenticatable
             return 'petugas.dashboard';
         }
 
-        if ($this->isAnggotaPmr() && session('role_mode') === 'petugas') {
+        if ($this->isPiketHariIni() && session('role_mode') === 'petugas') {
             return 'petugas.dashboard';
         }
 
@@ -141,5 +141,42 @@ class User extends Authenticatable
     public function getInisialAttribute(): string
     {
         return collect(explode(' ', $this->name))->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('');
+    }
+    public function isPiketHariIni(): bool
+    {
+        if (in_array($this->role, [self::ROLE_ADMIN, self::ROLE_PETUGAS], true)) {
+            return true;
+        }
+
+        if (! $this->isSiswa()) {
+            return false;
+        }
+
+        $anggotaPmr = $this->siswa?->anggotaPmr;
+        if (! $anggotaPmr) {
+            return false;
+        }
+
+        $mapHari = [
+            1 => 'Senin',
+            2 => 'Selasa',
+            3 => 'Rabu',
+            4 => 'Kamis',
+            5 => 'Jumat',
+            6 => 'Sabtu',
+            7 => 'Minggu',
+        ];
+
+        $hariIni = $mapHari[now('Asia/Jakarta')->dayOfWeekIso];
+
+        if ($anggotaPmr->relationLoaded('jadwalJaga')) {
+            return $anggotaPmr->jadwalJaga->contains(
+                fn ($jadwal) => mb_strtolower($jadwal->hari) === mb_strtolower($hariIni)
+            );
+        }
+
+        return $anggotaPmr->jadwalJaga()
+            ->whereRaw('LOWER(hari) = ?', [mb_strtolower($hariIni)])
+            ->exists();
     }
 }
