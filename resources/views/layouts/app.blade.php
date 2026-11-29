@@ -43,7 +43,9 @@
     $u = auth()->user();
     $isStaff = $u->isStaff();
     $isPiketHariIni = $u->isPiketHariIni();
-    $nav = $isStaff ? [
+    $isPembinaOrAdmin = $u->isAdmin() || $u->isPetugas();
+
+    $nav = $isStaff ? array_values(array_filter([
         ['title' => null, 'items' => [
             ['Dashboard', 'petugas.dashboard', 'layout-dashboard', 'petugas.dashboard'],
         ]],
@@ -56,17 +58,17 @@
             ['Transaksi Stok', 'petugas.transaksi.index', 'arrow-left-right', 'petugas.transaksi.*'],
             ['Kotak P3K', 'petugas.p3k.index', 'briefcase-medical', 'petugas.p3k.*'],
         ]],
-        ['title' => 'PMR', 'items' => [
+        $isPembinaOrAdmin ? ['title' => 'PMR', 'items' => [
             ['Pendaftaran', 'petugas.pmr.pendaftaran', 'user-plus', 'petugas.pmr.pendaftaran', $navBadge['pmr'] ?? 0],
             ['Anggota PMR', 'petugas.pmr.anggota', 'users', 'petugas.pmr.anggota*'],
             ['Jadwal Jaga', 'petugas.jadwal.index', 'calendar-clock', 'petugas.jadwal.*'],
-        ]],
+        ]] : null,
         ['title' => 'Lainnya', 'items' => array_values(array_filter([
             ['Agenda Kegiatan', 'petugas.agenda.index', 'calendar-days', 'petugas.agenda.*'],
             ['Laporan & Export', 'petugas.laporan.index', 'file-bar-chart', 'petugas.laporan.*'],
             $u->isAdmin() ? ['Manajemen Akun', 'admin.users.index', 'shield-check', 'admin.users.*'] : null,
         ]))],
-    ] : [
+    ])) : [
         ['title' => null, 'items' => [
             ['Beranda', 'siswa.dashboard', 'home', 'siswa.dashboard'],
             ['Riwayat Kunjungan', 'siswa.kunjungan.index', 'clipboard-list', 'siswa.kunjungan.*'],

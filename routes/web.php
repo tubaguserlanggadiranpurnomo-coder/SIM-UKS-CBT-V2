@@ -57,8 +57,8 @@ Route::middleware(['auth', 'role:siswa'])->prefix('siswa')->name('siswa.')->grou
     Route::delete('/agenda/{agenda}/batal', [Siswa\AgendaController::class, 'batal'])->name('agenda.batal');
 });
 
-/* ================= PETUGAS UKS & ADMIN ================= */
-Route::middleware(['auth', 'role:admin,petugas'])->prefix('petugas')->name('petugas.')->group(function () {
+/* ================= PETUGAS UKS, ADMIN & PMR PIKET ================= */
+Route::middleware(['auth', 'role:admin,petugas,pmr'])->prefix('petugas')->name('petugas.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'indexPetugas'])->name('dashboard');
 
     // Kunjungan & rekam medis
@@ -71,22 +71,24 @@ Route::middleware(['auth', 'role:admin,petugas'])->prefix('petugas')->name('petu
     Route::resource('obat', ObatController::class)->except('show');
     Route::resource('siswa', SiswaController::class)->parameters(['siswa' => 'siswa']);
 
-    // Kotak P3K & alur rujukan (khusus petugas/admin)
+    // Kotak P3K & alur rujukan
     Route::resource('p3k', P3kController::class)->except('show')->parameters(['p3k' => 'p3k']);
 
     // Transaksi stok obat
     Route::get('/transaksi-obat', [TransaksiObatController::class, 'index'])->name('transaksi.index');
     Route::post('/transaksi-obat', [TransaksiObatController::class, 'store'])->name('transaksi.store');
 
-    // PMR
-    Route::get('/pmr/pendaftaran', [PmrController::class, 'pendaftaran'])->name('pmr.pendaftaran');
-    Route::post('/pmr/pendaftaran/{pendaftaran}/terima', [PmrController::class, 'terima'])->name('pmr.terima');
-    Route::post('/pmr/pendaftaran/{pendaftaran}/tolak', [PmrController::class, 'tolak'])->name('pmr.tolak');
-    Route::get('/pmr/anggota', [PmrController::class, 'anggota'])->name('pmr.anggota');
-    Route::put('/pmr/anggota/{anggota}', [PmrController::class, 'updateAnggota'])->name('pmr.anggota.update');
-    Route::delete('/pmr/anggota/{anggota}', [PmrController::class, 'destroyAnggota'])->name('pmr.anggota.destroy');
+    // Manajemen PMR & Jadwal Jaga (KHUSUS Admin & Petugas UKS tetap / Pembina)
+    Route::middleware('role:admin,petugas')->group(function () {
+        Route::get('/pmr/pendaftaran', [PmrController::class, 'pendaftaran'])->name('pmr.pendaftaran');
+        Route::post('/pmr/pendaftaran/{pendaftaran}/terima', [PmrController::class, 'terima'])->name('pmr.terima');
+        Route::post('/pmr/pendaftaran/{pendaftaran}/tolak', [PmrController::class, 'tolak'])->name('pmr.tolak');
+        Route::get('/pmr/anggota', [PmrController::class, 'anggota'])->name('pmr.anggota');
+        Route::put('/pmr/anggota/{anggota}', [PmrController::class, 'updateAnggota'])->name('pmr.anggota.update');
+        Route::delete('/pmr/anggota/{anggota}', [PmrController::class, 'destroyAnggota'])->name('pmr.anggota.destroy');
 
-    Route::resource('jadwal', JadwalJagaController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('jadwal', JadwalJagaController::class)->only(['index', 'store', 'update', 'destroy']);
+    });
 
     // Agenda kegiatan
     Route::resource('agenda', AgendaController::class)->parameters(['agenda' => 'agenda']);
