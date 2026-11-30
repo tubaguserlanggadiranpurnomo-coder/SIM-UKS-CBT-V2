@@ -4,10 +4,7 @@
 
 @section('content')
 <x-page-header :title="'Halo, ' . $user->name . '!'" subtitle="Portal Layanan UKS SMK Wikrama Bogor." />
-    <a href="{{ route('siswa.kunjungan.index') }}" class="btn btn-primary">
-        <i data-lucide="plus-circle" class="h-4 w-4"></i> Ajukan Izin UKS
-    </a>
-</x-page-header>
+   
 
 {{-- Status Kunjungan Aktif / Berlangsung --}}
 @if($kunjunganAktif)

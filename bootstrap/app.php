@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     // Di bootstrap/app.php (Laravel 11)
 ->withMiddleware(function (Middleware $middleware) {
+    $middleware->trustProxies(at: '*');
     $middleware->alias([
         'role' => \App\Http\Middleware\CheckRole::class,
     ]);

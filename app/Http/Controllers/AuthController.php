@@ -151,11 +151,11 @@ class AuthController extends Controller
 
     $mode = $request->input('mode') === 'petugas' ? 'petugas' : 'siswa';
 
-    if ($mode === 'petugas' && ! $user->isPiketHariIni()) {
-        session(['role_mode' => 'siswa']);
+ if ($mode === 'petugas' && ! $user->isPiketHariIni()) {
+    session(['role_mode' => 'siswa']);
 
-        return back()->with('error', 'Mode Petugas UKS hanya dapat diaktifkan pada hari jadwal jaga PMR Anda.');
-    }
+    return back()->with('error', 'Mode Petugas UKS hanya dapat diaktifkan pada hari dan jam jadwal piket Anda.');
+}
 
     session(['role_mode' => $mode]);
 

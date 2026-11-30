@@ -118,7 +118,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Memeriksa apakah user dapat bertindak sebagai Petugas UKS.
+     * Memeriksa apakah user dapat bertindak sebagai Petugas UKS hari ini.
      */
     public function canActAsPetugas(): bool
     {
@@ -142,6 +142,10 @@ class User extends Authenticatable
     {
         return collect(explode(' ', $this->name))->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('');
     }
+
+    /**
+     * Memeriksa apakah user sedang berada dalam jadwal piket UKS (hari & jam WIB).
+     */
     public function isPiketHariIni(): bool
     {
         if (in_array($this->role, [self::ROLE_ADMIN, self::ROLE_PETUGAS], true)) {
@@ -157,26 +161,14 @@ class User extends Authenticatable
             return false;
         }
 
-        $mapHari = [
-            1 => 'Senin',
-            2 => 'Selasa',
-            3 => 'Rabu',
-            4 => 'Kamis',
-            5 => 'Jumat',
-            6 => 'Sabtu',
-            7 => 'Minggu',
-        ];
+        $now = now('Asia/Jakarta');
 
-        $hariIni = $mapHari[now('Asia/Jakarta')->dayOfWeekIso];
+        $jadwalList = $anggotaPmr->relationLoaded('jadwalJaga')
+            ? $anggotaPmr->jadwalJaga
+            : $anggotaPmr->jadwalJaga()->get();
 
-        if ($anggotaPmr->relationLoaded('jadwalJaga')) {
-            return $anggotaPmr->jadwalJaga->contains(
-                fn ($jadwal) => mb_strtolower($jadwal->hari) === mb_strtolower($hariIni)
-            );
-        }
-
-        return $anggotaPmr->jadwalJaga()
-            ->whereRaw('LOWER(hari) = ?', [mb_strtolower($hariIni)])
-            ->exists();
+        return $jadwalList->contains(
+            fn (JadwalJaga $jadwal) => $jadwal->isAktifSekarang($now)
+        );
     }
 }
