@@ -185,19 +185,14 @@
                             <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400"></i>
                         </button>
                         <div x-show="open" x-cloak x-transition class="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl">
-                            @if($u->isAnggotaPmr() && $isPiketHariIni)
-                                <form action="{{ route('switch-mode') }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="mode" value="{{ session('role_mode') === 'petugas' ? 'siswa' : 'petugas' }}">
-                                    <button type="submit" class="flex w-full items-center gap-2 px-4 py-2.5 text-xs font-bold {{ session('role_mode') === 'petugas' ? 'text-teal-700 hover:bg-teal-50' : 'text-emerald-700 hover:bg-emerald-50' }} border-b border-slate-100 transition cursor-pointer">
-                                        <i data-lucide="repeat" class="h-3.5 w-3.5"></i>
-                                        {{ session('role_mode') === 'petugas' ? 'Beralih ke Mode Siswa' : 'Beralih ke Mode Petugas UKS' }}
-                                    </button>
-                                </form>
-                            @endif
-                            <a href="{{ route('profile.edit') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-slate-50"><i data-lucide="user-cog" class="h-4 w-4"></i> Profil Saya</a>
-                            <form action="{{ route('logout') }}" method="POST">@csrf
-                                <button class="flex w-full items-center gap-2 px-4 py-2.5 text-sm text-rose-600 hover:bg-rose-50"><i data-lucide="log-out" class="h-4 w-4"></i> Keluar</button>
+                            <a href="{{ route('profile.edit') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-slate-50">
+                                <i data-lucide="user-cog" class="h-4 w-4"></i> Profil Saya
+                            </a>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button class="flex w-full items-center gap-2 px-4 py-2.5 text-sm text-rose-600 hover:bg-rose-50 cursor-pointer">
+                                    <i data-lucide="log-out" class="h-4 w-4"></i> Keluar
+                                </button>
                             </form>
                         </div>
                     </div>
@@ -215,7 +210,9 @@
             @yield('content')
         </main>
 
-        <footer class="px-8 pb-6 text-center text-xs text-slate-400">© {{ date('Y') }} SIM-UKS SMK Wikrama Bogor · Sehat itu investasi 💚</footer>
+       <footer class="px-8 pb-6 text-center text-xs text-slate-400">
+            © {{ date('Y') }} SIM-UKS SMK Wikrama Bogor
+        </footer>
     </div>
 </div>
 

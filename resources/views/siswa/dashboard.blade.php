@@ -3,7 +3,7 @@
 @section('title', 'Beranda Siswa')
 
 @section('content')
-<x-page-header :title="'Halo, ' . $user->name . '!'" subtitle="Selamat datang di Portal Layanan UKS SMK Wikrama Bogor.">
+<x-page-header :title="'Halo, ' . $user->name . '!'" subtitle="Portal Layanan UKS SMK Wikrama Bogor." />
     <a href="{{ route('siswa.kunjungan.index') }}" class="btn btn-primary">
         <i data-lucide="plus-circle" class="h-4 w-4"></i> Ajukan Izin UKS
     </a>
@@ -82,49 +82,36 @@
                 </div>
             </div>
 
-            <div class="mt-4">
+         <div class="mt-4">
                 @if($user->siswa?->anggotaPmr)
-                @php $pmr = $user->siswa->anggotaPmr; @endphp
-                <div class="rounded-xl bg-emerald-50 p-3 border border-emerald-200 text-xs">
-                    <p class="font-bold text-emerald-800">Anggota PMR Aktif</p>
-                    <p class="mt-1 text-emerald-700">Jabatan: <strong>{{ $pmr->jabatan }}</strong> (Angkatan {{ $pmr->angkatan }})</p>
-                    @if($pmr->jadwalJaga->isNotEmpty())
-                    <p class="mt-2 text-slate-600">Jadwal Jaga:
-                        {{ $pmr->jadwalJaga->map(fn($j) => "{$j->hari} ({$j->jam_jaga})")->join(', ') }}
-                    </p>
-                    @endif
+                    @php $pmr = $user->siswa->anggotaPmr; @endphp
+                    <div class="rounded-xl bg-emerald-50 p-3 border border-emerald-200 text-xs">
+                        <p class="font-bold text-emerald-800">Anggota PMR Aktif</p>
+                        <p class="mt-1 text-emerald-700">Jabatan: <strong>{{ $pmr->jabatan }}</strong> (Angkatan {{ $pmr->angkatan }})</p>
+                        @if($pmr->jadwalJaga->isNotEmpty())
+                            <p class="mt-2 text-slate-600">
+                                Jadwal Jaga: {{ $pmr->jadwalJaga->map(fn($j) => "{$j->hari} ({$j->jam_jaga})")->join(', ') }}
+                            </p>
+                        @endif
 
-                    <form action="{{ route('switch-mode') }}" method="POST" class="mt-3 pt-2 border-t border-emerald-200/60">
-                        @csrf
                         <div class="mt-3 pt-2 border-t border-emerald-200/60">
-                            @if($user->isPiketHariIni())
-                            <form action="{{ route('switch-mode') }}" method="POST">
-                                @csrf
-                                <input type="hidden" name="mode" value="petugas">
-                                <button type="submit" class="btn btn-primary btn-sm w-full text-xs">
-                                    <i data-lucide="stethoscope" class="h-3.5 w-3.5"></i> Beralih ke Mode Petugas UKS
-                                </button>
-                            </form>
-                            @else
-                            <button type="button" disabled class="btn btn-secondary btn-sm w-full text-xs opacity-60 cursor-not-allowed">
-                                <i data-lucide="lock" class="h-3.5 w-3.5"></i> Bukan Hari Piket Anda
-                            </button>
-                            @endif
+                            <a href="{{ route('siswa.pmr.index') }}" class="text-xs font-semibold text-emerald-700 hover:underline inline-flex items-center gap-1">
+                                Lihat Detail & Jadwal PMR &rarr;
+                            </a>
                         </div>
-                    </form>
-                </div>
+                    </div>
                 @elseif($pendaftaranPmr && $pendaftaranPmr->status === 'Menunggu')
-                <div class="rounded-xl bg-amber-50 p-3 border border-amber-200 text-xs text-amber-800">
-                    <p class="font-bold">Pendaftaran PMR Sedang Diproses</p>
-                    <p class="mt-1">Pendaftaran Anda telah dikirim dan menunggu verifikasi dari pembina PMR.</p>
-                </div>
+                    <div class="rounded-xl bg-amber-50 p-3 border border-amber-200 text-xs text-amber-800">
+                        <p class="font-bold">Pendaftaran PMR Sedang Diproses</p>
+                        <p class="mt-1">Formulir pendaftaran Anda menunggu verifikasi dari pembina PMR.</p>
+                    </div>
                 @else
-                <div class="text-center py-2">
-                    <p class="text-xs text-slate-500 mb-3">Tertarik menjadi relawan kesehatan sekolah? Bergabunglah dengan PMR SMK Wikrama!</p>
-                    <a href="{{ route('siswa.pmr.index') }}" class="btn btn-secondary btn-sm w-full text-xs">
-                        <i data-lucide="user-plus" class="h-3.5 w-3.5"></i> Daftar Anggota PMR
-                    </a>
-                </div>
+                    <div class="text-center py-2">
+                        <p class="text-xs text-slate-500 mb-3">Anda belum terdaftar sebagai anggota PMR SMK Wikrama Bogor.</p>
+                        <a href="{{ route('siswa.pmr.index') }}" class="btn btn-secondary btn-sm w-full text-xs">
+                            <i data-lucide="user-plus" class="h-3.5 w-3.5"></i> Daftar Anggota PMR
+                        </a>
+                    </div>
                 @endif
             </div>
         </div>

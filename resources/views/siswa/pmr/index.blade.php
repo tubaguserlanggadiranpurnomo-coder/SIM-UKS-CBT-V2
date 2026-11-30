@@ -80,27 +80,26 @@
                     Formulir pendaftaran Anda sudah diterima oleh pembina PMR dan sedang dalam proses verifikasi.
                 </p>
             </div>
-            @else
-            <div class="rounded-2xl bg-slate-50 p-5 border border-slate-200/80">
-                <p class="text-xs text-slate-600 mb-4">
-                    Bergabunglah bersama PMR SMK Wikrama Bogor! Belajar pertolongan pertama, donor darah, dan melayani sesama.
-                </p>
+          @else
+                <div class="rounded-2xl bg-slate-50 p-5 border border-slate-200/80">
+                    <p class="text-xs text-slate-600 mb-4">
+                        Isi formulir di bawah ini untuk mengajukan pendaftaran sebagai calon anggota PMR SMK Wikrama Bogor.
+                    </p>
 
-                <form method="POST" action="{{ route('siswa.pmr.daftar') }}" class="space-y-3">
-                    @csrf
-                    <div>
-                        <label for="alasan" class="label text-xs">Alasan Ingin Bergabung PMR <span class="text-rose-500">*</span></label>
-                        <textarea name="alasan" id="alasan" rows="3" class="input text-xs" placeholder="Ceritakan motivasi Anda (minimal 10 karakter)..." required>{{ old('alasan') }}</textarea>
-                        @error('alasan')<p class="mt-1 text-xs text-rose-500">{{ $message }}</p>@enderror
-                    </div>
+                    <form method="POST" action="{{ route('siswa.pmr.daftar') }}" class="space-y-3">
+                        @csrf
+                        <div>
+                            <label for="alasan" class="label text-xs">Alasan Mendaftar PMR <span class="text-rose-500">*</span></label>
+                            <textarea name="alasan" id="alasan" rows="3" class="input text-xs" placeholder="Tuliskan motivasi Anda (minimal 10 karakter)..." required>{{ old('alasan') }}</textarea>
+                            @error('alasan')<p class="mt-1 text-xs text-rose-500">{{ $message }}</p>@enderror
+                        </div>
 
-                    <button type="submit" class="btn btn-primary w-full text-xs py-2.5">
-                        <i data-lucide="send" class="h-3.5 w-3.5"></i> Kirim Formulir Pendaftaran
-                    </button>
-                </form>
-            </div>
+                        <button type="submit" class="btn btn-primary w-full text-xs py-2.5">
+                            <i data-lucide="send" class="h-3.5 w-3.5"></i> Kirim Formulir Pendaftaran
+                        </button>
+                    </form>
+                </div>
             @endif
-        </div>
     </div>
 
     {{-- Jadwal Jaga Petugas PMR Sekolah --}}
