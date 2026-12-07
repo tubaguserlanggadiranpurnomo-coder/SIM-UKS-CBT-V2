@@ -53,7 +53,7 @@ class SiswaController extends Controller
             $user = User::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
-                'password' => Hash::make($data['password'] ?: $data['nis']),
+                'password' => Hash::make(! empty($data['password']) ? $data['password'] : $data['nis']),
                 'role' => User::ROLE_SISWA,
             ]);
 

@@ -17,7 +17,7 @@
 
             @if($siswa?->anggotaPmr)
             @php $pmr = $siswa->anggotaPmr; @endphp
-            <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-5 text-white shadow-lg shadow-emerald-700/20">
+            <div class="rounded-xl bg-emerald-700 p-5 text-white">
                 <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Anggota Resmi
                 </span>
@@ -33,27 +33,6 @@
                         <span class="text-emerald-200">Angkatan:</span>
                         <p class="font-bold text-sm">{{ $pmr->angkatan }}</p>
                     </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-white/20">
-                    @if(auth()->user()->isPiketHariIni())
-                    <form action="{{ route('switch-mode') }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="mode" value="petugas">
-                        <button type="submit" class="w-full flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-emerald-800 shadow hover:bg-emerald-50 transition cursor-pointer">
-                            <i data-lucide="stethoscope" class="h-4 w-4 text-emerald-600"></i>
-                            Beralih ke Dashboard Petugas UKS
-                        </button>
-                    </form>
-                    @else
-                    <button type="button" disabled class="w-full flex items-center justify-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-xs font-semibold text-white/80 cursor-not-allowed">
-                        <i data-lucide="lock" class="h-4 w-4"></i>
-                        Mode Petugas (Di Luar Jadwal Piket)
-                    </button>
-                    <p class="mt-2 text-center text-[11px] text-emerald-100/80">
-                        Hanya dapat diakses pada hari & jam jadwal jaga Anda.
-                    </p>
-                    @endif
                 </div>
             </div>
 
@@ -71,7 +50,7 @@
             </div>
             @endif
             @elseif($siswa?->pendaftaranPmr && $siswa->pendaftaranPmr->where('status', 'Menunggu')->isNotEmpty())
-            <div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900">
+            <div class="rounded-xl border border-amber-300 bg-amber-50 p-5 text-amber-900">
                 <div class="flex items-center gap-2 font-bold text-sm">
                     <i data-lucide="clock" class="h-4 w-4 text-amber-600"></i>
                     Pendaftaran Sedang Diproses
@@ -81,7 +60,7 @@
                 </p>
             </div>
             @else
-            <div class="rounded-2xl bg-slate-50 p-5 border border-slate-200/80">
+            <div class="rounded-xl bg-slate-50 p-5 border border-slate-200">
                 <p class="text-xs text-slate-600 mb-4">
                     Isi formulir di bawah ini untuk mengajukan pendaftaran sebagai calon anggota PMR SMK Wikrama Bogor.
                 </p>

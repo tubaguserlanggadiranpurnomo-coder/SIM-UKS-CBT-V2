@@ -16,7 +16,7 @@
             $listHari = $jadwal->get($hari, collect());
         @endphp
         <div class="card overflow-hidden flex flex-col">
-            <div class="bg-gradient-to-r from-emerald-700 to-teal-800 p-3.5 text-white flex items-center justify-between">
+            <div class="bg-emerald-600 p-3.5 text-white flex items-center justify-between">
                 <span class="font-extrabold text-sm tracking-wide">{{ $hari }}</span>
                 <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold">
                     {{ $listHari->count() }} Petugas
@@ -55,7 +55,7 @@
 
     {{-- Modal Tambah Jadwal Jaga --}}
     <div x-show="modalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div @click.outside="modalOpen = false" class="card w-full max-w-md p-6 bg-white shadow-2xl">
+        <div @click.outside="modalOpen = false" class="card w-full max-w-md p-6 bg-white">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                 <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                     <i data-lucide="calendar-plus" class="h-5 w-5 text-emerald-600"></i>

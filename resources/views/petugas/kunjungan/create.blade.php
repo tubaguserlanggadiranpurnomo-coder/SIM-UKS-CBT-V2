@@ -17,17 +17,23 @@
             {{-- Pilih Siswa --}}
             <div>
                 <label for="user_id" class="label">Pilih Siswa <span class="text-rose-500">*</span></label>
-                <select name="user_id" id="user_id" class="input @error('user_id') border-rose-500 @enderror" required>
-                    <option value="">-- Pilih Siswa --</option>
-                    @foreach($siswa as $s)
-                        <option value="{{ $s->id }}" {{ old('user_id') == $s->id ? 'selected' : '' }}>
-                            {{ $s->name }} 
-                            @if($s->siswa)
-                                (NIS: {{ $s->siswa->nis }} · {{ $s->siswa->rombel }} - {{ $s->siswa->rayon }})
-                            @endif
-                        </option>
-                    @endforeach
-                </select>
+                @php
+                    $siswaOptions = $siswa->map(fn ($s) => [
+                        'value' => $s->id,
+                        'label' => $s->name,
+                        'sub' => $s->siswa ? "NIS: {$s->siswa->nis} · {$s->siswa->rombel} - {$s->siswa->rayon}" : null,
+                    ])->values()->all();
+                @endphp
+                <x-searchable-select
+                    name="user_id"
+                    id="user_id"
+                    :options="$siswaOptions"
+                    :value="old('user_id', '')"
+                    placeholder="-- Pilih Siswa --"
+                    search-placeholder="Cari nama, NIS, rombel, atau rayon..."
+                    :required="true"
+                    :has-error="$errors->has('user_id')"
+                />
                 @error('user_id')
                     <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
                 @enderror

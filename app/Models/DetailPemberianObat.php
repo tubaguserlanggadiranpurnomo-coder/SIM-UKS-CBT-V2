@@ -11,6 +11,29 @@ class DetailPemberianObat extends Model
 
     protected $fillable = ['kunjungan_id', 'obat_id', 'jumlah'];
 
+    protected static function booted(): void
+    {
+        static::created(function (DetailPemberianObat $detail) {
+            TransaksiObat::create([
+                'obat_id' => $detail->obat_id,
+                'jenis_transaksi' => 'keluar',
+                'jumlah' => $detail->jumlah,
+                'tanggal' => now()->toDateString(),
+                'keterangan' => "Pemberian obat kunjungan #{$detail->kunjungan_id}",
+            ]);
+        });
+
+        static::deleted(function (DetailPemberianObat $detail) {
+            TransaksiObat::create([
+                'obat_id' => $detail->obat_id,
+                'jenis_transaksi' => 'masuk',
+                'jumlah' => $detail->jumlah,
+                'tanggal' => now()->toDateString(),
+                'keterangan' => "Retur/pembatalan obat kunjungan #{$detail->kunjungan_id}",
+            ]);
+        });
+    }
+
     public function kunjungan(): BelongsTo
     {
         return $this->belongsTo(Kunjungan::class);

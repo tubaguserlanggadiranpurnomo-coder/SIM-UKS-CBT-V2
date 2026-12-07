@@ -119,7 +119,7 @@ class AuthController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'role' => User::ROLE_PETUGAS,
-            'no_hp' => $data['no_hp'] ?: null,
+            'no_hp' => $data['no_hp'] ?? null,
         ]);
 
         Auth::login($user);

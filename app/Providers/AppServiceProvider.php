@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\CekKesehatan;
 use App\Models\Kunjungan;
 use App\Models\Obat;
 use App\Models\PendaftaranPmr;
 use Carbon\Carbon;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,23 +25,21 @@ class AppServiceProvider extends ServiceProvider
         Carbon::setLocale(config('app.locale'));
         Paginator::defaultView('components.pagination');
 
-        if (request()->header('x-forwarded-proto') === 'https') {
-            \Illuminate\Support\Facades\URL::forceScheme('https');
+        if ((app()->isLocal() || env('TRUSTED_PROXIES')) && request()->header('x-forwarded-proto') === 'https') {
+            URL::forceScheme('https');
         }
 
-        // if (app()->isLocal()) {
-        //     Carbon::setTestNow(Carbon::parse('2026-11-30 08:00:00', 'Asia/Jakarta'));
-        // }
-
-        // Badge notifikasi pada sidebar petugas
+        // Badge notifikasi pada sidebar petugas (cache singkat 30 detik)
         View::composer('layouts.app', function ($view) {
             $user = auth()->user();
             if ($user && $user->isStaff()) {
-                $view->with('navBadge', [
+                $navBadge = Cache::remember('nav_badge_staff', now()->addSeconds(30), fn () => [
                     'kunjungan' => Kunjungan::where('status', 'Menunggu Validasi')->count(),
+                    'cek_kesehatan' => CekKesehatan::where('status', CekKesehatan::STATUS_MENUNGGU)->count(),
                     'pmr' => PendaftaranPmr::where('status', 'Menunggu')->count(),
                     'obat' => Obat::menipis()->count(),
                 ]);
+                $view->with('navBadge', $navBadge);
             }
         });
     }

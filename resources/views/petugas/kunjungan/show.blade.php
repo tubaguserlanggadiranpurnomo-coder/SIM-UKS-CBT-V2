@@ -96,24 +96,32 @@
                         </div>
                     </template>
 
+                    @php
+                        $obatOptions = $obat->map(fn ($o) => [
+                            'value' => $o->id,
+                            'label' => $o->nama_obat,
+                            'sub' => "Stok: {$o->stok} {$o->satuan}",
+                        ])->values()->all();
+                    @endphp
                     <div class="space-y-3">
                         <template x-for="(row, idx) in obatRows" :key="idx">
                             <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
                                 <div class="flex-1">
-                                    <select :name="'obat[' + idx + '][obat_id]'" x-model="row.obat_id" class="input text-xs" required>
-                                        <option value="">-- Pilih Obat --</option>
-                                        @foreach($obat as $o)
-                                            <option value="{{ $o->id }}">
-                                                {{ $o->nama_obat }} (Stok: {{ $o->stok }} {{ $o->satuan }})
-                                            </option>
-                                        @endforeach
-                                    </select>
+                                    <x-searchable-select
+                                        bind-name="'obat[' + idx + '][obat_id]'"
+                                        x-model="row.obat_id"
+                                        :options="$obatOptions"
+                                        placeholder="-- Pilih Obat --"
+                                        search-placeholder="Cari nama obat..."
+                                        size="sm"
+                                        :required="true"
+                                    />
                                 </div>
                                 <div class="w-28">
                                     <input type="number" :name="'obat[' + idx + '][jumlah]'" x-model.number="row.jumlah" min="1" placeholder="Jumlah" class="input text-xs" required>
                                 </div>
-                                <button type="button" @click="removeRow(idx)" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-rose-500 hover:bg-rose-50 transition">
-                                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                <button type="button" @click="removeRow(idx)" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-rose-500 hover:bg-rose-50 transition cursor-pointer" title="Hapus baris obat">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
                                 </button>
                             </div>
                         </template>
@@ -165,7 +173,7 @@
             </h3>
 
             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                <div class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-100 font-bold text-base text-emerald-800">
+                <div class="grid h-12 w-12 place-items-center rounded-lg bg-emerald-100 font-bold text-base text-emerald-800">
                     {{ substr($kunjungan->user->name ?? 'U', 0, 2) }}
                 </div>
                 <div>

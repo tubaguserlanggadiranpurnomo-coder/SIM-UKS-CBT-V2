@@ -22,7 +22,7 @@
                 <div>
                     <label class="label text-xs">Pilihan Keluhan Cepat</label>
                     <div class="grid grid-cols-2 gap-2 text-xs">
-                        @foreach(['Pusing', 'Sakit Perut / Maag', 'Demam / Panas', 'Mual / Muntah', 'Luka / Cedera', 'Sesak / Asma'] as $qc)
+                        @foreach(config('uks.keluhan_cepat', []) as $qc)
                             <label class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/50 p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition">
                                 <input type="checkbox" name="keluhan_cepat[]" value="{{ $qc }}" class="rounded text-emerald-600 focus:ring-emerald-500">
                                 <span class="truncate">{{ $qc }}</span>

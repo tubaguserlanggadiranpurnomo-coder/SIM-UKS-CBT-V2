@@ -24,8 +24,8 @@
         <div class="grid gap-3 sm:grid-cols-2">
             <label class="cursor-pointer">
                 <input type="radio" name="role_pilihan" value="siswa" class="peer sr-only" :checked="role==='siswa'" @change="role='siswa'; step=1">
-                <span class="flex items-start gap-3 rounded-2xl border-2 border-slate-200 p-4 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700"><i data-lucide="graduation-cap" class="h-5 w-5"></i></span>
+                <span class="flex items-start gap-3 rounded-xl border border-slate-200 p-4 transition peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700"><i data-lucide="graduation-cap" class="h-5 w-5"></i></span>
                     <span>
                         <span class="block text-sm font-bold text-slate-800">Siswa</span>
                         <span class="block text-xs text-slate-500">Ajukan kunjungan UKS, ikut agenda &amp; daftar PMR.</span>
@@ -34,8 +34,8 @@
             </label>
             <label class="cursor-pointer">
                 <input type="radio" name="role_pilihan" value="petugas" class="peer sr-only" :checked="role==='petugas'" @change="role='petugas'; step=1">
-                <span class="flex items-start gap-3 rounded-2xl border-2 border-slate-200 p-4 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-100 text-teal-700"><i data-lucide="stethoscope" class="h-5 w-5"></i></span>
+                <span class="flex items-start gap-3 rounded-xl border border-slate-200 p-4 transition peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700"><i data-lucide="stethoscope" class="h-5 w-5"></i></span>
                     <span>
                         <span class="block text-sm font-bold text-slate-800">Petugas UKS</span>
                         <span class="block text-xs text-slate-500">Kelola kunjungan, obat, PMR &amp; laporan. Wajib kode pendaftaran.</span>
@@ -64,7 +64,7 @@
                 <div><label class="label">Password</label><input type="password" name="password" required minlength="6" class="input" placeholder="Min. 6 karakter"></div>
                 <div><label class="label">Ulangi Password</label><input type="password" name="password_confirmation" required class="input"></div>
             </div>
-            <button type="button" @click="if ([...$refs.step1.querySelectorAll('input')].every(i => i.reportValidity())) step=2" class="w-full rounded-xl bg-emerald-600 py-3 font-bold text-white hover:bg-emerald-700">Lanjut →</button>
+            <button type="button" @click="if ([...$refs.step1.querySelectorAll('input')].every(i => i.reportValidity())) step=2" class="w-full rounded-lg bg-emerald-600 py-3 font-bold text-white hover:bg-emerald-700">Lanjut →</button>
         </div>
 
         {{-- STEP 2a: DATA SISWA --}}
@@ -94,9 +94,9 @@
 
         {{-- STEP 2b: DATA PETUGAS UKS --}}
         <div x-show="step===2 && role==='petugas'" x-cloak class="space-y-4">
-            <div class="rounded-xl border border-teal-200 bg-teal-50 p-3.5 text-xs text-teal-800">
-                <p class="font-bold">🩺 Pendaftaran Petugas UKS</p>
-                <p class="mt-1">Akun petugas langsung mendapatkan akses penuh ke fitur khusus: validasi kunjungan, inventaris obat, PMR, jadwal jaga, agenda, hingga laporan &amp; export. Butuh <b>kode pendaftaran</b> dari admin UKS.</p>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
+                <p class="font-bold text-slate-800">Pendaftaran Petugas UKS</p>
+                <p class="mt-1">Membutuhkan <b>kode pendaftaran</b> dari admin UKS.</p>
             </div>
             <div><label class="label">No. HP <span class="font-normal text-slate-400">(opsional)</span></label><input name="no_hp" value="{{ old('no_hp') }}" :disabled="role!=='petugas'" class="input" placeholder="Contoh: 081234567890" pattern="08[0-9]{8,12}"></div>
             <div><label class="label">Kode Pendaftaran Petugas</label><input name="kode_pendaftaran" value="{{ old('kode_pendaftaran') }}" :required="role==='petugas'" :disabled="role!=='petugas'" class="input" placeholder="Contoh: UKS-PETUGAS-XXXX"></div>
@@ -104,8 +104,8 @@
 
         {{-- NAVIGASI STEP 2 --}}
         <div x-show="step===2" x-cloak class="mt-4 flex gap-3">
-            <button type="button" @click="step=1" class="rounded-xl border border-slate-200 px-5 py-3 font-semibold text-slate-600 hover:bg-slate-50">← Kembali</button>
-            <button type="submit" class="flex-1 rounded-xl bg-emerald-600 py-3 font-bold text-white shadow-lg shadow-emerald-600/30 hover:bg-emerald-700" x-text="role==='petugas' ? 'Daftar sebagai Petugas' : 'Daftar Sekarang'"></button>
+            <button type="button" @click="step=1" class="rounded-lg border border-slate-200 px-5 py-3 font-semibold text-slate-600 hover:bg-slate-50">← Kembali</button>
+            <button type="submit" class="flex-1 rounded-lg bg-emerald-600 py-3 font-bold text-white hover:bg-emerald-700" x-text="role==='petugas' ? 'Daftar sebagai Petugas' : 'Daftar Sekarang'"></button>
         </div>
     </form>
 

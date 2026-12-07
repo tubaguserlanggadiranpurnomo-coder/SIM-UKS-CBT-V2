@@ -3,14 +3,7 @@
 @section('title', 'Anggota PMR')
 
 @section('content')
-<x-page-header title="Daftar Anggota PMR" subtitle="Direktori siswa aktif anggota Palang Merah Remaja (PMR) SMK Wikrama Bogor.">
-    <a href="{{ route('petugas.jadwal.index') }}" class="btn btn-secondary">
-        <i data-lucide="calendar-clock" class="h-4 w-4"></i> Jadwal Jaga PMR
-    </a>
-    <a href="{{ route('petugas.pmr.pendaftaran') }}" class="btn btn-primary">
-        <i data-lucide="user-plus" class="h-4 w-4"></i> Verifikasi Pendaftaran
-    </a>
-</x-page-header>
+<x-page-header title="Daftar Anggota PMR" subtitle="Direktori siswa aktif anggota Palang Merah Remaja (PMR) SMK Wikrama Bogor." />
 
 {{-- Filter Pencarian --}}
 <div class="card mb-6 p-4">
@@ -53,7 +46,7 @@
             <div>
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
                     <div class="flex items-center gap-3">
-                        <div class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 font-bold text-white text-sm shadow-md shadow-emerald-600/20">
+                        <div class="grid h-11 w-11 place-items-center rounded-lg bg-emerald-600 font-bold text-white text-sm">
                             {{ substr($a->siswa->user->name ?? 'P', 0, 2) }}
                         </div>
                         <div>
@@ -106,7 +99,7 @@
 
     {{-- Modal Edit Anggota PMR --}}
     <div x-show="editModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div @click.outside="editModal = false" class="card w-full max-w-md p-6 bg-white shadow-2xl">
+        <div @click.outside="editModal = false" class="card w-full max-w-md p-6 bg-white">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                 <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                     <i data-lucide="user-cog" class="h-5 w-5 text-emerald-600"></i>

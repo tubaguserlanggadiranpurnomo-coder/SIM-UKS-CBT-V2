@@ -17,8 +17,8 @@ class Kunjungan extends Model
 
     public const STATUS_COLOR = [
         'Menunggu Validasi' => 'amber',
-        'Diperiksa' => 'sky',
-        'Istirahat' => 'indigo',
+        'Diperiksa' => 'amber',
+        'Istirahat' => 'amber',
         'Dipulangkan' => 'rose',
         'Selesai' => 'emerald',
     ];

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AgendaKegiatan;
+use App\Models\CekKesehatan;
 use App\Models\JadwalJaga;
 use App\Models\Kunjungan;
 use App\Models\Obat;
@@ -16,14 +17,20 @@ class DashboardController extends Controller
         // Raw SQL (lihat App\Queries\LaporanQuery)
         $stat = LaporanQuery::statistik();
         $grafik = LaporanQuery::kunjunganPerHari(7);
-        $perStatus = LaporanQuery::kunjunganPerStatus();
 
-        // ORM + eager loading
+        // ORM + eager loading: seluruh kunjungan aktif (Menunggu Validasi, Diperiksa, Istirahat)
         $antrian = Kunjungan::with('user.siswa')
-            ->where('status', 'Menunggu Validasi')
+            ->whereIn('status', ['Menunggu Validasi', 'Diperiksa', 'Istirahat'])
             ->oldest('date')
+            ->take(6)
+            ->get();
+
+        $cekKesehatanMenunggu = CekKesehatan::with('user.siswa')
+            ->where('status', CekKesehatan::STATUS_MENUNGGU)
+            ->oldest('tanggal_periksa')
             ->take(5)
             ->get();
+        $cekKesehatanMenungguCount = CekKesehatan::where('status', CekKesehatan::STATUS_MENUNGGU)->count();
 
         $obatMenipis = Obat::menipis()->orderBy('stok')->take(5)->get();
         $obatKadaluarsa = Obat::hampirKadaluarsa(30)->orderBy('kadaluarsa')->take(5)->get();
@@ -45,7 +52,8 @@ class DashboardController extends Controller
         $totalKunjungan = $stat->total_kunjungan ?? 0;
 
         return view('petugas.dashboard', compact(
-            'stat', 'grafik', 'perStatus', 'antrian', 'obatMenipis', 'obatKadaluarsa', 'agendaMendatang', 'jagaHariIni',
+            'stat', 'grafik', 'antrian', 'cekKesehatanMenunggu', 'cekKesehatanMenungguCount',
+            'obatMenipis', 'obatKadaluarsa', 'agendaMendatang', 'jagaHariIni',
             'totalSiswa', 'totalObat', 'pendingCount', 'totalKunjungan'
         ));
     }
@@ -58,19 +66,20 @@ class DashboardController extends Controller
         $kunjungan = $user->kunjungan()->with('obat')->latest('date')->take(5)->get();
         $kunjunganAktif = $user->kunjungan()->whereIn('status', ['Menunggu Validasi', 'Diperiksa', 'Istirahat'])->latest('date')->first();
         $totalKunjungan = $user->kunjungan()->count();
+        $cekKesehatanTerakhir = $user->cekKesehatan()->latest('tanggal_periksa')->first();
 
         $agenda = AgendaKegiatan::withCount('peserta')
             ->whereDate('tanggal', '>=', today())
             ->orderBy('tanggal')
-            ->take(3)
+            ->take(4)
             ->get();
         $agendaSaya = $user->agenda()->pluck('agenda_kegiatan.id')->all();
 
         $pendaftaranPmr = $user->siswa?->pendaftaranPmr()->latest()->first();
-        $kunjungans = $kunjungan;
 
         return view('siswa.dashboard', compact(
-            'user', 'kunjungan', 'kunjungans', 'kunjunganAktif', 'totalKunjungan', 'agenda', 'agendaSaya', 'pendaftaranPmr'
+            'user', 'kunjungan', 'kunjunganAktif', 'totalKunjungan', 'cekKesehatanTerakhir',
+            'agenda', 'agendaSaya', 'pendaftaranPmr'
         ));
     }
 }

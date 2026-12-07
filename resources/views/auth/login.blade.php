@@ -2,8 +2,8 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-800">Selamat datang 👋</h1>
-    <p class="mt-2 text-slate-500">Masuk untuk mengakses layanan UKS.</p>
+    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Masuk ke SIM-UKS</h1>
+    <p class="mt-2 text-sm text-slate-500">Masukkan email dan password akun Anda.</p>
 
     @if($errors->any())
         <div class="mt-6 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
@@ -31,18 +31,11 @@
         <label class="flex items-center gap-2 text-sm text-slate-600">
             <input type="checkbox" name="remember" class="h-4 w-4 rounded border-slate-300 accent-emerald-600"> Ingat saya
         </label>
-        <button type="submit" :disabled="loading" class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 font-bold text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-700 disabled:opacity-70">
+        <button type="submit" :disabled="loading" class="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 py-3 font-bold text-white transition hover:bg-emerald-700 disabled:opacity-70">
             <svg x-show="loading" x-cloak class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"/><path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" class="opacity-75"/></svg>
             Masuk
         </button>
     </form>
 
     <p class="mt-6 text-center text-sm text-slate-500">Siswa belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-emerald-600 hover:underline">Daftar sekarang</a></p>
-
-    <div class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-xs text-slate-500">
-        <p class="mb-2 font-semibold text-slate-600">Akun demo (password: <code class="rounded bg-slate-100 px-1">password</code>)</p>
-        <div class="grid gap-1 sm:grid-cols-3">
-            <span>👑 admin@uks.test</span><span>🩺 petugas@uks.test</span><span>🎓 siswa@uks.test</span>
-        </div>
-    </div>
 @endsection

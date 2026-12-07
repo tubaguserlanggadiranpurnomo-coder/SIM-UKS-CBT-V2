@@ -17,8 +17,8 @@
                 <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Stok Masuk</p>
                 <p class="mt-1 text-3xl font-black text-emerald-600">+{{ number_format($total['masuk']) }} <span class="text-sm font-semibold text-slate-500">unit</span></p>
             </div>
-            <div class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-100 text-emerald-700">
-                <i data-lucide="arrow-down-left" class="h-6 w-6"></i>
+            <div class="grid h-11 w-11 place-items-center rounded-lg bg-emerald-100 text-emerald-700">
+                <i data-lucide="arrow-down-left" class="h-5 w-5"></i>
             </div>
         </div>
     </div>
@@ -29,8 +29,8 @@
                 <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Stok Keluar</p>
                 <p class="mt-1 text-3xl font-black text-rose-600">-{{ number_format($total['keluar']) }} <span class="text-sm font-semibold text-slate-500">unit</span></p>
             </div>
-            <div class="grid h-12 w-12 place-items-center rounded-2xl bg-rose-100 text-rose-700">
-                <i data-lucide="arrow-up-right" class="h-6 w-6"></i>
+            <div class="grid h-11 w-11 place-items-center rounded-lg bg-rose-100 text-rose-700">
+                <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
             </div>
         </div>
     </div>
@@ -150,7 +150,7 @@
 
     {{-- Modal Tambah Transaksi Stok --}}
     <div x-show="modalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div @click.outside="modalOpen = false" class="card w-full max-w-lg p-6 sm:p-8 bg-white shadow-2xl">
+        <div @click.outside="modalOpen = false" class="card w-full max-w-lg p-6 sm:p-8 bg-white">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
                 <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                     <i data-lucide="plus-circle" class="h-5 w-5 text-emerald-600"></i>

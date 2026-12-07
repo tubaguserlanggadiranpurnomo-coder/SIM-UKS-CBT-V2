@@ -54,6 +54,11 @@ class User extends Authenticatable
         return $this->hasMany(Kunjungan::class);
     }
 
+    public function cekKesehatan(): HasMany
+    {
+        return $this->hasMany(CekKesehatan::class);
+    }
+
     public function pesertaAgenda(): HasMany
     {
         return $this->hasMany(PesertaAgenda::class);

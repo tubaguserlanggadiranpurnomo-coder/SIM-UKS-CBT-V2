@@ -35,7 +35,13 @@ class JadwalJagaController extends Controller
 
     public function update(Request $request, JadwalJaga $jadwal)
     {
-        $jadwal->update($this->validated($request));
+        $data = $this->validated($request);
+
+        if (JadwalJaga::where($data)->whereKeyNot($jadwal->id)->exists()) {
+            return back()->with('error', 'Anggota tersebut sudah dijadwalkan pada hari & jam yang sama.');
+        }
+
+        $jadwal->update($data);
 
         return back()->with('success', 'Jadwal jaga diperbarui.');
     }

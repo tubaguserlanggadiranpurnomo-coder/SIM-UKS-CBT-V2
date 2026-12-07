@@ -19,9 +19,9 @@
         <p class="text-xs font-semibold text-emerald-700">Petugas UKS</p>
         <p class="mt-1 text-2xl font-black text-emerald-700">{{ $rekap['petugas'] ?? 0 }}</p>
     </a>
-    <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="card p-4 transition hover:border-purple-300 {{ request('role') === 'admin' ? 'ring-2 ring-purple-500' : '' }}">
-        <p class="text-xs font-semibold text-purple-700">Administrator</p>
-        <p class="mt-1 text-2xl font-black text-purple-700">{{ $rekap['admin'] ?? 0 }}</p>
+    <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="card p-4 transition hover:border-slate-300 {{ request('role') === 'admin' ? 'ring-2 ring-emerald-500' : '' }}">
+        <p class="text-xs font-semibold text-slate-600">Administrator</p>
+        <p class="mt-1 text-2xl font-black text-slate-800">{{ $rekap['admin'] ?? 0 }}</p>
     </a>
 </div>
 
@@ -35,7 +35,7 @@
             <i data-lucide="search" class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
             <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama atau email akun..." class="input pl-10 text-xs">
         </div>
-        <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+        <button type="submit" class="btn btn-secondary btn-sm">Cari</button>
         @if(request()->hasAny(['q', 'role']))
             <a href="{{ route('admin.users.index') }}" class="btn btn-secondary btn-sm" title="Reset filter">
                 <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
@@ -78,12 +78,12 @@
                         <td class="td text-slate-600">{{ $u->email }}</td>
                         <td class="td">
                             <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-[11px]
-                                {{ $u->role === 'admin' ? 'bg-purple-50 text-purple-700 ring-1 ring-purple-200' : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' }}">
+                                {{ $u->role === 'admin' ? 'bg-slate-100 text-slate-700 ring-1 ring-slate-200' : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' }}">
                                 <i data-lucide="{{ $u->role === 'admin' ? 'shield-check' : 'user' }}" class="h-3 w-3"></i>
                                 {{ $u->role === 'admin' ? 'Administrator' : 'Petugas UKS' }}
                             </span>
                         </td>
-                        <td class="td text-slate-400 whitespace-nowrap">
+                        <td class="td text-slate-500 whitespace-nowrap">
                             {{ $u->created_at->translatedFormat('d M Y') }}
                         </td>
                         <td class="td text-right whitespace-nowrap">

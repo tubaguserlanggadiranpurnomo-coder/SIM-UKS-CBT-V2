@@ -15,11 +15,11 @@
         <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Item P3K</p>
         <p class="mt-1 text-3xl font-black text-slate-800">{{ $rekap['total'] }}</p>
     </div>
-    <a href="{{ route('petugas.p3k.index', ['status' => 'habis']) }}" class="card p-5 border-l-4 border-l-rose-500 transition hover:shadow-md {{ request('status') === 'habis' ? 'ring-2 ring-rose-400' : '' }}">
+    <a href="{{ route('petugas.p3k.index', ['status' => 'habis']) }}" class="card p-5 border-l-4 border-l-rose-500 transition hover:border-slate-300 {{ request('status') === 'habis' ? 'ring-2 ring-rose-400' : '' }}">
         <p class="text-xs font-semibold text-rose-600 uppercase tracking-wider">Persediaan Habis</p>
         <p class="mt-1 text-3xl font-black text-rose-600">{{ $rekap['habis'] }}</p>
     </a>
-    <a href="{{ route('petugas.p3k.index', ['status' => 'kadaluarsa']) }}" class="card p-5 border-l-4 border-l-amber-500 transition hover:shadow-md {{ request('status') === 'kadaluarsa' ? 'ring-2 ring-amber-400' : '' }}">
+    <a href="{{ route('petugas.p3k.index', ['status' => 'kadaluarsa']) }}" class="card p-5 border-l-4 border-l-amber-500 transition hover:border-slate-300 {{ request('status') === 'kadaluarsa' ? 'ring-2 ring-amber-400' : '' }}">
         <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Mendekati Kadaluarsa (≤30 hr)</p>
         <p class="mt-1 text-3xl font-black text-amber-600">{{ $rekap['kadaluarsa'] }}</p>
     </a>

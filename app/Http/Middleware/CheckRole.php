@@ -27,6 +27,10 @@ class CheckRole
             return $next($request);
         }
 
+        if ($user->isSiswa()) {
+            $user->loadMissing('siswa.anggotaPmr.jadwalJaga');
+        }
+
         // Siswa anggota PMR hanya bisa mengakses route operasional petugas ('pmr') pada hari piketnya
         if (in_array('pmr', $roles, true) && $user->isAnggotaPmr()) {
             if (! $user->isPiketHariIni()) {

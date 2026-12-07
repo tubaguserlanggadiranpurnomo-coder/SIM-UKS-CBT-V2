@@ -35,7 +35,7 @@ class TransaksiObatController extends Controller
 
     /**
      * Catat stok masuk / keluar manual.
-     * Stok di tabel obat diperbarui otomatis oleh TRIGGER trg_transaksi_obat_after_insert.
+     * Validasi & pembaruan stok di tabel obat ditangani oleh model event TransaksiObat.
      */
     public function store(Request $request)
     {
@@ -49,7 +49,7 @@ class TransaksiObatController extends Controller
 
         try {
             DB::transaction(fn () => TransaksiObat::create($data));
-        } catch (QueryException) {
+        } catch (\DomainException|QueryException) {
             return back()->withInput()->with('error', 'Transaksi ditolak: stok obat tidak mencukupi.');
         }
 

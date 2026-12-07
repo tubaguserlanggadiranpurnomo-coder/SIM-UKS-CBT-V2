@@ -99,8 +99,8 @@ class KunjunganController extends Controller
      * Simpan hasil pemeriksaan + pemberian obat.
      *
      * DATABASE TRANSACTION: update tabel kunjungan & insert detail_pemberian_obat.
-     * TRIGGER: insert detail_pemberian_obat → otomatis insert transaksi_obat (keluar)
-     *          → otomatis mengurangi stok di tabel obat.
+     * MODEL EVENT: insert detail_pemberian_obat → otomatis insert transaksi_obat (keluar)
+     *              → otomatis mengurangi stok di tabel obat.
      * Jika salah satu gagal (mis. stok kurang), seluruh perubahan dibatalkan (rollback).
      */
     public function update(Request $request, Kunjungan $kunjungan)
@@ -137,11 +137,11 @@ class KunjunganController extends Controller
                         ]);
                     }
 
-                    // Trigger database akan mencatat transaksi_obat & mengurangi stok.
+                    // Model event akan mencatat transaksi_obat & mengurangi stok.
                     $kunjungan->detailObat()->create($item);
                 }
             });
-        } catch (QueryException $e) {
+        } catch (\DomainException|QueryException $e) {
             return back()->withInput()->with('error', 'Gagal menyimpan: stok obat tidak mencukupi atau terjadi kesalahan database.');
         }
 
@@ -164,7 +164,7 @@ class KunjunganController extends Controller
     }
 
     /**
-     * Batalkan pemberian obat → trigger mengembalikan stok.
+     * Batalkan pemberian obat → model event mengembalikan stok.
      */
     public function hapusObat(Kunjungan $kunjungan, DetailPemberianObat $detail)
     {
@@ -178,7 +178,7 @@ class KunjunganController extends Controller
     public function destroy(Kunjungan $kunjungan)
     {
         DB::transaction(function () use ($kunjungan) {
-            // hapus satu per satu agar trigger retur stok berjalan
+            // hapus satu per satu agar model event retur stok berjalan
             $kunjungan->detailObat()->get()->each->delete();
             $kunjungan->delete();
         });

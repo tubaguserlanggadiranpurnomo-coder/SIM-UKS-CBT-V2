@@ -10,14 +10,14 @@
     {{-- Info Ringkas Akun --}}
     <div class="lg:col-span-1">
         <div class="card p-6 text-center">
-            <div class="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-2xl font-black text-white shadow-lg shadow-emerald-500/20">
+            <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-emerald-600 text-2xl font-black text-white">
                 {{ $user->inisial }}
             </div>
             <h3 class="mt-4 text-lg font-bold text-slate-800">{{ $user->name }}</h3>
             <p class="text-xs text-slate-500">{{ $user->email }}</p>
             <div class="mt-3">
                 <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider
-                    {{ $user->isAdmin() ? 'bg-purple-100 text-purple-700' : ($user->isPetugas() ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-700') }}">
+                    {{ $user->isPetugas() ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : 'bg-slate-100 text-slate-700 ring-1 ring-slate-200' }}">
                     <i data-lucide="shield" class="h-3.5 w-3.5"></i>
                     {{ $user->role === 'petugas' ? 'Petugas UKS' : ($user->role === 'admin' ? 'Administrator' : 'Siswa') }}
                 </span>

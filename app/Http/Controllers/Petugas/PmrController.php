@@ -57,6 +57,10 @@ class PmrController extends Controller
 
     public function tolak(PendaftaranPmr $pendaftaran)
     {
+        if ($pendaftaran->status !== 'Menunggu') {
+            return back()->with('error', 'Pendaftaran ini sudah diproses sebelumnya.');
+        }
+
         $pendaftaran->update(['status' => 'Ditolak']);
 
         return back()->with('success', 'Pendaftaran ditolak.');

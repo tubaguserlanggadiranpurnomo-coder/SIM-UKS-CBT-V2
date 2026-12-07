@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Petugas;
 
+use App\Exports\CekKesehatanExport;
 use App\Exports\KunjunganExport;
 use App\Exports\ObatExport;
 use App\Exports\TransaksiObatExport;
 use App\Http\Controllers\Controller;
+use App\Models\CekKesehatan;
 use App\Models\Kunjungan;
 use App\Models\Obat;
 use App\Models\TransaksiObat;
@@ -53,6 +55,16 @@ class LaporanController extends Controller
         return Excel::download(new TransaksiObatExport($dari, $sampai), "laporan-transaksi-obat-{$dari}_{$sampai}.xlsx");
     }
 
+    public function cekKesehatanExcel(Request $request)
+    {
+        [$dari, $sampai] = $this->periode($request);
+
+        return Excel::download(
+            new CekKesehatanExport(dari: $dari, sampai: $sampai, status: $request->status, statusKesehatan: $request->status_kesehatan),
+            "laporan-cek-kesehatan-{$dari}_{$sampai}.xlsx"
+        );
+    }
+
     /* ============ PDF (DomPDF) ============ */
 
     public function kunjunganPdf(Request $request)
@@ -95,10 +107,32 @@ class LaporanController extends Controller
             ->download("laporan-transaksi-obat-{$dari}_{$sampai}.pdf");
     }
 
+    public function cekKesehatanPdf(Request $request)
+    {
+        [$dari, $sampai] = $this->periode($request);
+
+        $data = CekKesehatan::with(['user.siswa', 'petugas'])
+            ->whereDate('tanggal_periksa', '>=', $dari)
+            ->whereDate('tanggal_periksa', '<=', $sampai)
+            ->when($request->status, fn ($q, $s) => $q->where('status', $s))
+            ->when($request->status_kesehatan, fn ($q, $sk) => $q->where('status_kesehatan', $sk))
+            ->orderBy('tanggal_periksa')
+            ->get();
+
+        return Pdf::loadView('pdf.laporan-cek-kesehatan', compact('data', 'dari', 'sampai'))
+            ->setPaper('a4', 'landscape')
+            ->download("laporan-cek-kesehatan-{$dari}_{$sampai}.pdf");
+    }
+
     private function periode(Request $request): array
     {
-        $dari = $request->dari ?: now()->startOfMonth()->toDateString();
-        $sampai = $request->sampai ?: now()->toDateString();
+        $validated = $request->validate([
+            'dari' => 'nullable|date',
+            'sampai' => 'nullable|date|after_or_equal:dari',
+        ]);
+
+        $dari = $validated['dari'] ?? now()->startOfMonth()->toDateString();
+        $sampai = $validated['sampai'] ?? now()->toDateString();
 
         return [$dari, $sampai];
     }

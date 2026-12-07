@@ -16,6 +16,29 @@ class TransaksiObat extends Model
         return ['tanggal' => 'date'];
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (TransaksiObat $transaksi) {
+            if ($transaksi->jenis_transaksi === 'keluar') {
+                $obat = Obat::lockForUpdate()->findOrFail($transaksi->obat_id);
+
+                if ($obat->stok < $transaksi->jumlah) {
+                    throw new \DomainException('Stok obat tidak mencukupi.');
+                }
+            }
+        });
+
+        static::created(function (TransaksiObat $transaksi) {
+            $query = Obat::whereKey($transaksi->obat_id);
+
+            if ($transaksi->jenis_transaksi === 'masuk') {
+                $query->increment('stok', $transaksi->jumlah);
+            } else {
+                $query->decrement('stok', $transaksi->jumlah);
+            }
+        });
+    }
+
     public function obat(): BelongsTo
     {
         return $this->belongsTo(Obat::class);

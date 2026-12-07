@@ -23,8 +23,8 @@
             $isActive = $status === $key;
         @endphp
         <a href="{{ route('petugas.pmr.pendaftaran', ['status' => $key, 'q' => request('q')]) }}"
-           class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition shadow-sm
-                  {{ $isActive ? 'bg-emerald-600 text-white shadow-emerald-600/20' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' }}">
+           class="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition
+                  {{ $isActive ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' }}">
             <span>{{ $tab['label'] }}</span>
             <span class="rounded-full px-2 py-0.5 text-[10px] {{ $isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">
                 {{ $count }}
@@ -141,7 +141,7 @@
 
     {{-- Modal Penerimaan PMR --}}
     <div x-show="terimaModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div @click.outside="terimaModal = false" class="card w-full max-w-md p-6 bg-white shadow-2xl">
+        <div @click.outside="terimaModal = false" class="card w-full max-w-md p-6 bg-white">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                 <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                     <i data-lucide="user-check" class="h-5 w-5 text-emerald-600"></i>

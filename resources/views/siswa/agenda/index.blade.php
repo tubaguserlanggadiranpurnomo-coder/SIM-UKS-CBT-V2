@@ -9,11 +9,11 @@
 {{-- Filter Waktu --}}
 <div class="mb-6 flex items-center gap-2">
     <a href="{{ route('siswa.agenda.index', ['waktu' => 'mendatang']) }}"
-       class="rounded-xl px-4 py-2 text-xs font-bold transition {{ request('waktu') !== 'selesai' ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
+       class="rounded-lg px-4 py-2 text-xs font-bold transition {{ request('waktu') !== 'selesai' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
         Akan Datang
     </a>
     <a href="{{ route('siswa.agenda.index', ['waktu' => 'selesai']) }}"
-       class="rounded-xl px-4 py-2 text-xs font-bold transition {{ request('waktu') === 'selesai' ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
+       class="rounded-lg px-4 py-2 text-xs font-bold transition {{ request('waktu') === 'selesai' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
         Riwayat Selesai
     </a>
 </div>

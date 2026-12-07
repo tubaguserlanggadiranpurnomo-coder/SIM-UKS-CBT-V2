@@ -15,6 +15,14 @@
         <span class="text-xs font-semibold text-slate-500">Semua Status</span>
         <span class="mt-1 text-2xl font-black text-slate-800">{{ $rekapStatus->sum() }}</span>
     </a>
+    @php
+        $dotColors = [
+            'slate' => 'bg-slate-500',
+            'emerald' => 'bg-emerald-500',
+            'amber' => 'bg-amber-500',
+            'rose' => 'bg-rose-500',
+        ];
+    @endphp
     @foreach(\App\Models\Kunjungan::STATUS as $st)
         @php
             $cnt = $rekapStatus[$st] ?? 0;
@@ -25,7 +33,7 @@
            class="card flex flex-col p-3.5 transition hover:border-slate-300 {{ $isActive ? 'ring-2 ring-emerald-500 bg-emerald-50/30' : '' }}">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-600 truncate">{{ $st }}</span>
-                <span class="h-2 w-2 rounded-full bg-{{ $color }}-500"></span>
+                <span class="h-2 w-2 rounded-full {{ $dotColors[$color] ?? 'bg-slate-500' }}"></span>
             </div>
             <span class="mt-1 text-2xl font-black text-slate-800">{{ $cnt }}</span>
         </a>
@@ -194,11 +202,7 @@
                 @empty
                     <tr>
                         <td colspan="7">
-                            <x-empty icon="stethoscope" title="Tidak ada data kunjungan" message="Tidak ada catatan kunjungan yang cocok dengan kriteria pencarian Anda.">
-                                <a href="{{ route('petugas.kunjungan.create') }}" class="btn btn-primary btn-sm mt-3">
-                                    <i data-lucide="plus" class="h-4 w-4"></i> Catat Kunjungan Baru
-                                </a>
-                            </x-empty>
+                            <x-empty icon="stethoscope" title="Tidak ada data kunjungan" message="Tidak ada catatan kunjungan yang cocok dengan kriteria pencarian Anda." />
                         </td>
                     </tr>
                 @endforelse

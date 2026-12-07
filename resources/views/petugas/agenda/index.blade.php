@@ -13,15 +13,15 @@
 <div class="mb-6 flex items-center justify-between flex-wrap gap-4">
     <div class="flex items-center gap-2">
         <a href="{{ route('petugas.agenda.index', ['waktu' => 'mendatang', 'q' => request('q')]) }}"
-           class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $waktu === 'mendatang' ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
+           class="rounded-lg px-4 py-2 text-xs font-bold transition {{ $waktu === 'mendatang' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
             Akan Datang
         </a>
         <a href="{{ route('petugas.agenda.index', ['waktu' => 'selesai', 'q' => request('q')]) }}"
-           class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $waktu === 'selesai' ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
+           class="rounded-lg px-4 py-2 text-xs font-bold transition {{ $waktu === 'selesai' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
             Sudah Selesai
         </a>
         <a href="{{ route('petugas.agenda.index', ['waktu' => 'semua', 'q' => request('q')]) }}"
-           class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $waktu === 'semua' ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
+           class="rounded-lg px-4 py-2 text-xs font-bold transition {{ $waktu === 'semua' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
             Semua Agenda
         </a>
     </div>

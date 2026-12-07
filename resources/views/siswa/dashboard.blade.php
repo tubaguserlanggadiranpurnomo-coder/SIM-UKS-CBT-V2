@@ -4,35 +4,6 @@
 
 @section('content')
 <x-page-header :title="'Halo, ' . $user->name . '!'" subtitle="Portal Layanan UKS SMK Wikrama Bogor." />
-   
-
-{{-- Status Kunjungan Aktif / Berlangsung --}}
-@if($kunjunganAktif)
-<div class="mb-6 rounded-2xl border border-emerald-300 bg-emerald-50/80 p-5 shadow-sm">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div class="flex items-start gap-3.5">
-            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/30">
-                <i data-lucide="heart-pulse" class="h-5 w-5 animate-pulse"></i>
-            </div>
-            <div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Kunjungan Aktif Anda</span>
-                    <x-badge :color="$kunjunganAktif->status_color">{{ $kunjunganAktif->status }}</x-badge>
-                </div>
-                <p class="mt-1 text-sm font-semibold text-emerald-950">
-                    Keluhan: "{{ $kunjunganAktif->keluhan }}"
-                </p>
-                <p class="mt-0.5 text-xs text-emerald-700">
-                    Diajukan pada {{ ($kunjunganAktif->date ?? $kunjunganAktif->created_at)->translatedFormat('d M Y, H:i') }} WIB
-                </p>
-            </div>
-        </div>
-        <a href="{{ route('siswa.kunjungan.show', $kunjunganAktif) }}" class="btn btn-primary btn-sm shrink-0">
-            Lihat Detail & Instruksi
-        </a>
-    </div>
-</div>
-@endif
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-8">
     {{-- Form Ajukan Kunjungan Cepat --}}
@@ -42,7 +13,13 @@
                 <i data-lucide="send" class="h-4 w-4 text-emerald-600"></i>
                 Pengajuan Izin UKS Mandiri
             </h3>
-            <p class="text-xs text-slate-400 mb-4">Jika merasa tidak enak badan selama KBM, sampaikan keluhan Anda di bawah ini.</p>
+            <p class="text-xs text-slate-500 mb-4">Sampaikan keluhan Anda jika merasa kurang sehat selama KBM.</p>
+
+            @if($kunjunganAktif)
+                <div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                    Anda masih memiliki kunjungan aktif (<span class="font-bold">{{ $kunjunganAktif->status }}</span>). Selesaikan kunjungan saat ini terlebih dahulu sebelum mengajukan lagi.
+                </div>
+            @endif
 
             <form method="POST" action="{{ route('siswa.kunjungan.store') }}" class="space-y-4">
                 @csrf
@@ -50,9 +27,9 @@
                 <div>
                     <label class="label text-xs">Pilihan Gejala Umum</label>
                     <div class="grid grid-cols-2 gap-2 text-xs">
-                        @foreach(['Pusing / Migrain', 'Sakit Perut / Maag', 'Demam Tinggi', 'Luka Fisik', 'Mual / Muntah', 'Sesak Nafas'] as $qc)
-                        <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/50 p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition">
-                            <input type="checkbox" name="keluhan_cepat[]" value="{{ $qc }}" class="rounded text-emerald-600 focus:ring-emerald-500">
+                        @foreach(config('uks.keluhan_cepat', []) as $qc)
+                        <label class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/50 p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition">
+                            <input type="checkbox" name="keluhan_cepat[]" value="{{ $qc }}" class="rounded text-emerald-600 focus:ring-emerald-500" @disabled($kunjunganAktif)>
                             <span class="truncate text-[11px]">{{ $qc }}</span>
                         </label>
                         @endforeach
@@ -61,10 +38,10 @@
 
                 <div>
                     <label for="keluhan" class="label text-xs">Detail Keluhan Tambahan <span class="text-rose-500">*</span></label>
-                    <textarea name="keluhan" id="keluhan" rows="3" class="input text-xs" placeholder="Contoh: Perut kram dan mual sejak jam istirahat pertama..." required>{{ old('keluhan') }}</textarea>
+                    <textarea name="keluhan" id="keluhan" rows="3" class="input text-xs" placeholder="Contoh: Perut kram dan mual sejak jam istirahat pertama..." required @disabled($kunjunganAktif)>{{ old('keluhan') }}</textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-full text-xs py-2.5">
+                <button type="submit" class="btn btn-primary w-full text-xs py-2.5" @disabled($kunjunganAktif)>
                     <i data-lucide="arrow-right" class="h-4 w-4"></i> Kirim Permohonan Izin
                 </button>
             </form>
@@ -112,6 +89,37 @@
                 @endif
             </div>
         </div>
+
+        {{-- Status Cek Kesehatan Terakhir --}}
+        <div class="card p-5 mt-6">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="heart-handshake" class="h-4 w-4 text-emerald-600"></i>
+                    <h4 class="text-sm font-bold text-slate-800">Cek Kesehatan Terakhir</h4>
+                </div>
+                <a href="{{ route('siswa.cek-kesehatan.index') }}" class="text-xs font-semibold text-emerald-700 hover:underline">Semua &rarr;</a>
+            </div>
+            <div class="mt-4 text-xs">
+                @if($cekKesehatanTerakhir)
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-slate-700">{{ $cekKesehatanTerakhir->tanggal_periksa?->translatedFormat('d M Y') ?? '-' }}</span>
+                        <x-badge :color="$cekKesehatanTerakhir->status_color">{{ $cekKesehatanTerakhir->status }}</x-badge>
+                    </div>
+                    @if($cekKesehatanTerakhir->isSelesai())
+                        <p class="mt-2 text-slate-500">
+                            IMT: <strong class="text-slate-800">{{ $cekKesehatanTerakhir->imt ?? '-' }}</strong> ·
+                            Status: <strong class="text-slate-800">{{ $cekKesehatanTerakhir->status_kesehatan ?? '-' }}</strong>
+                        </p>
+                    @endif
+                    <div class="mt-3">
+                        <a href="{{ route('siswa.cek-kesehatan.show', $cekKesehatanTerakhir) }}" class="btn btn-secondary btn-sm w-full text-xs">Lihat Hasil</a>
+                    </div>
+                @else
+                    <p class="text-slate-500 mb-3">Belum ada riwayat pemeriksaan kesehatan.</p>
+                    <a href="{{ route('siswa.cek-kesehatan.index') }}" class="btn btn-secondary btn-sm w-full text-xs">Ajukan Cek Kesehatan</a>
+                @endif
+            </div>
+        </div>
     </div>
 
     {{-- Riwayat Kunjungan Terakhir & Agenda --}}
@@ -143,7 +151,7 @@
                         <tr class="hover:bg-slate-50/50 transition">
                             <td class="td whitespace-nowrap">
                                 <p class="font-bold text-slate-800">{{ ($k->date ?? $k->created_at)->translatedFormat('d M Y') }}</p>
-                                <p class="text-[11px] text-slate-400">{{ ($k->date ?? $k->created_at)->format('H:i') }} WIB</p>
+                                <p class="text-[11px] text-slate-500">{{ ($k->date ?? $k->created_at)->format('H:i') }} WIB</p>
                             </td>
                             <td class="td text-slate-700">
                                 <p class="line-clamp-2">{{ $k->keluhan }}</p>
@@ -155,7 +163,7 @@
                                 @if($k->obat->isNotEmpty())
                                 <p class="text-[11px] text-slate-500">Obat: {{ $k->obat->pluck('nama_obat')->join(', ') }}</p>
                                 @elseif(!$k->diagnosa)
-                                <span class="text-slate-400 italic">Belum diperiksa</span>
+                                <span class="text-slate-500 italic">Belum diperiksa</span>
                                 @endif
                             </td>
                             <td class="td whitespace-nowrap">
@@ -169,7 +177,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="py-10 text-center text-slate-400 text-xs">
+                            <td colspan="5" class="py-10 text-center text-slate-500 text-xs">
                                 <i data-lucide="clipboard-x" class="mx-auto h-8 w-8 text-slate-300 mb-2"></i>
                                 Anda belum memiliki riwayat kunjungan ke UKS.
                             </td>
@@ -207,7 +215,7 @@
                         </p>
                     </div>
                     <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-400">{{ $ag->peserta_count }} Peserta</span>
+                        <span class="text-[11px] text-slate-500">{{ $ag->peserta_count }} Peserta</span>
                         @if(!$sudahIkut)
                         <form action="{{ route('siswa.agenda.ikut', $ag) }}" method="POST">
                             @csrf
@@ -223,7 +231,7 @@
                     </div>
                 </div>
                 @empty
-                <p class="col-span-2 py-4 text-center text-xs text-slate-400">Belum ada agenda UKS dalam waktu dekat.</p>
+                <p class="col-span-2 py-4 text-center text-xs text-slate-500">Belum ada agenda UKS dalam waktu dekat.</p>
                 @endforelse
             </div>
         </div>

@@ -19,7 +19,7 @@
     <div class="lg:col-span-1 space-y-6">
         <div class="card p-6">
             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                <div class="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-100 font-bold text-lg text-emerald-800">
+                <div class="grid h-12 w-12 place-items-center rounded-lg bg-emerald-100 font-bold text-base text-emerald-800">
                     {{ substr($siswa->user->name ?? 'S', 0, 2) }}
                 </div>
                 <div>
