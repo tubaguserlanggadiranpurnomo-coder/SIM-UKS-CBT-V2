@@ -16,12 +16,21 @@ use App\Http\Controllers\Petugas\TransaksiObatController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Siswa;
 use App\Models\AgendaKegiatan;
+use App\Models\JadwalJaga;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $agenda = AgendaKegiatan::whereDate('tanggal', '>=', today())->orderBy('tanggal')->take(3)->get();
+    $now = now('Asia/Jakarta');
+    $mapHari = [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'];
+    $hariIni = $mapHari[$now->dayOfWeekIso] ?? '';
 
-    return view('welcome', compact('agenda'));
+    $agenda = AgendaKegiatan::whereDate('tanggal', '>=', today())->orderBy('tanggal')->take(3)->get();
+    $piketHariIniCount = Cache::remember("welcome_piket_{$now->toDateString()}", now()->addSeconds(60), fn () => JadwalJaga::where('hari', $hariIni)->count());
+    $isUksBuka = in_array($hariIni, JadwalJaga::HARI, true)
+        && $now->betweenIncluded($now->copy()->setTime(7, 0), $now->copy()->setTime(12, 30));
+
+    return view('welcome', compact('agenda', 'piketHariIniCount', 'isUksBuka'));
 })->name('home');
 
 /* ================= AUTH ================= */

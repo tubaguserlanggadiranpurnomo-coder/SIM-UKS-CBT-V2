@@ -31,7 +31,7 @@ class AuthController extends Controller
             $user = Auth::user();
 
             return redirect()->intended(route($user->dashboardRoute()))
-                ->with('success', 'Selamat datang kembali, '.$user->name.'!');
+                ->with('success', 'Selamat datang kembali, ' . $user->name . '!');
         }
 
         return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
@@ -142,25 +142,25 @@ class AuthController extends Controller
      * Beralih mode tampilan antara Siswa dan Petugas UKS bagi anggota PMR.
      */
     public function switchRoleMode(Request $request)
-{
-    $user = $request->user();
+    {
+        $user = $request->user();
 
-    if (! $user->isAnggotaPmr()) {
-        abort(403, 'Fitur ini khusus untuk anggota PMR.');
+        if (! $user->isAnggotaPmr()) {
+            abort(403, 'Fitur ini khusus untuk anggota PMR.');
+        }
+
+        $mode = $request->input('mode') === 'petugas' ? 'petugas' : 'siswa';
+
+        if ($mode === 'petugas' && ! $user->isPiketHariIni()) {
+            session(['role_mode' => 'siswa']);
+
+            return back()->with('error', 'Mode Petugas UKS hanya dapat diaktifkan pada hari dan jam jadwal piket Anda.');
+        }
+
+        session(['role_mode' => $mode]);
+
+        return redirect()
+            ->route($mode === 'petugas' ? 'petugas.dashboard' : 'siswa.dashboard')
+            ->with('success', $mode === 'petugas' ? 'Berhasil beralih ke Mode Petugas UKS.' : 'Kembali ke Mode Siswa.');
     }
-
-    $mode = $request->input('mode') === 'petugas' ? 'petugas' : 'siswa';
-
- if ($mode === 'petugas' && ! $user->isPiketHariIni()) {
-    session(['role_mode' => 'siswa']);
-
-    return back()->with('error', 'Mode Petugas UKS hanya dapat diaktifkan pada hari dan jam jadwal piket Anda.');
-}
-
-    session(['role_mode' => $mode]);
-
-    return redirect()
-        ->route($mode === 'petugas' ? 'petugas.dashboard' : 'siswa.dashboard')
-        ->with('success', $mode === 'petugas' ? 'Berhasil beralih ke Mode Petugas UKS.' : 'Kembali ke Mode Siswa.');
-}
 }

@@ -33,4 +33,16 @@ return [
         'Sesak Nafas / Asma',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Informasi Operasional UKS (Halaman Depan & Footer)
+    |--------------------------------------------------------------------------
+    */
+    'info' => [
+        'lokasi' => env('UKS_LOKASI', 'Ruang UKS SMK Wikrama Bogor'),
+        'hari_layanan' => env('UKS_HARI_LAYANAN', 'Senin – Jumat'),
+        'jam_layanan' => env('UKS_JAM_LAYANAN', '07.00 – 12.30 WIB'),
+        'kontak' => env('UKS_KONTAK', 'Hubungi Pembina UKS / Ruang Piket'),
+    ],
+
 ];
